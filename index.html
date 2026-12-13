@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Curso Reinducción SST — CUN</title>
-    <meta name="description" content="Curso de Reinducción en Seguridad y Salud en el Trabajo - Corporación Unificada Nacional de Educación Superior">
+    <title>Misión SST: Aventura CUN — Reinducción</title>
+    <meta name="description" content="Curso interactivo estilo videojuego de Reinducción en Seguridad y Salud en el Trabajo - CUN">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/modules.css">
+    <link rel="stylesheet" href="css/game.css">
 </head>
 <body>
     <!-- ============ LOADING SCREEN ============ -->
@@ -22,8 +23,8 @@
                     <path d="M30 42 L37 49 L52 34" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </div>
-            <h2>Curso de Reinducción SST</h2>
-            <p>Cargando experiencia de aprendizaje...</p>
+            <h2>🎮 MISIÓN SST: AVENTURA CUN</h2>
+            <p>Iniciando mundo y cargando sesión del jugador...</p>
             <div class="loading-bar"><div class="loading-bar-fill"></div></div>
         </div>
     </div>
@@ -130,11 +131,20 @@
                         </svg>
                     </div>
                     <div>
-                        <h1 class="header-title">Reinducción SST</h1>
+                        <h1 class="header-title">🎮 MISIÓN SST</h1>
                         <p class="header-subtitle" id="user-greeting">Sesión iniciada</p>
                     </div>
                 </div>
                 <div class="header-right">
+                    <button class="btn btn-outline btn-sm game-hud-btn" id="btn-sound" title="Activar/Desactivar sonido arcade">
+                        <span id="sound-icon">🔊</span>
+                    </button>
+                    <button class="btn btn-outline btn-sm game-hud-btn" id="btn-achievements" title="Logros y Trofeos">
+                        🏆 <span id="achievements-count">0/6</span>
+                    </button>
+                    <button class="btn btn-outline btn-sm game-hud-btn" id="btn-profile" title="Personalizar Jugador">
+                        ✏️ Perfil
+                    </button>
                     <button class="theme-toggle" id="theme-toggle" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
                         <span class="theme-toggle-knob" id="theme-knob">☀️</span>
                     </button>
@@ -149,111 +159,154 @@
                 </div>
             </header>
 
-            <!-- Progress Bar -->
-            <div class="progress-section">
+            <!-- Player Game HUD -->
+            <div class="player-hud">
+                <div class="hud-avatar-box" id="btn-avatar-quick" title="Cambiar avatar">
+                    <span class="hud-avatar" id="hud-avatar">🛡️</span>
+                    <span class="hud-level-pill" id="hud-level">NV 1</span>
+                </div>
+                <div class="hud-identity">
+                    <div class="hud-rank-row">
+                        <span class="hud-player-name" id="hud-player-name">Colaborador CUN</span>
+                        <span class="hud-rank-badge" id="hud-rank-title">🔰 Recluta SST</span>
+                    </div>
+                    <div class="hud-xp-track">
+                        <div class="hud-xp-fill" id="hud-xp-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="hud-xp-meta">
+                        <span id="hud-xp-text">0 / 150 XP</span>
+                        <span id="hud-stars-total">⭐ 0 / 18</span>
+                    </div>
+                </div>
+                <div class="hud-currencies">
+                    <div class="hud-stat-chip" title="Monedas SST">
+                        <span>🪙</span>
+                        <strong id="hud-coins">0</strong>
+                    </div>
+                    <div class="hud-stat-chip" title="Mejor Racha">
+                        <span>🔥</span>
+                        <strong id="hud-best-streak">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar / Campaign Map Banner -->
+            <div class="progress-section game-campaign-banner">
                 <div class="progress-header">
-                    <span>Progreso General</span>
+                    <span>🗺️ Campaña: Mapa de Mundos SST</span>
                     <span id="progress-percent">0%</span>
                 </div>
                 <div class="progress-bar">
                     <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
                 </div>
                 <div class="progress-stats">
-                    <span id="modules-completed">0 de 6 módulos completados</span>
+                    <span id="modules-completed">0 de 6 mundos conquistados</span>
                     <span id="date-start"></span>
                 </div>
             </div>
 
-            <!-- Module Cards -->
-            <div class="modules-grid" id="modules-grid">
+            <!-- World Map / Module Cards -->
+            <div class="modules-grid game-world-map" id="modules-grid">
                 <div class="module-card" data-module="1" id="card-modulo1">
                     <div class="module-card-header">
-                        <span class="module-number">01</span>
+                        <span class="module-number">MUNDO 01</span>
                         <span class="module-status" id="status-1">🔒</span>
                     </div>
                     <div class="module-icon">📋</div>
                     <h3>Fundamentos de SST</h3>
-                    <p>Política y Gestión Ambiental</p>
+                    <p>Base Central · Política y Gestión Ambiental</p>
+                    <div class="module-stars" id="stars-1">☆☆☆</div>
                     <div class="module-meta">
                         <span>⏱ 15 min</span>
-                        <span>🎯 5 preguntas</span>
+                        <span>⚔️ Jefe: +150 XP</span>
                     </div>
                     <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-1"></div></div>
+                    <div class="module-play-cta" id="cta-1">▶ JUGAR NIVEL</div>
                 </div>
 
                 <div class="module-card locked" data-module="2" id="card-modulo2">
                     <div class="module-card-header">
-                        <span class="module-number">02</span>
+                        <span class="module-number">MUNDO 02</span>
                         <span class="module-status" id="status-2">🔒</span>
                     </div>
                     <div class="module-icon">🚨</div>
                     <h3>Planes de Emergencia</h3>
-                    <p>Brigada y rutas de evacuación</p>
+                    <p>Zona de Alerta · Brigada y rutas</p>
+                    <div class="module-stars" id="stars-2">☆☆☆</div>
                     <div class="module-meta">
                         <span>⏱ 10 min</span>
-                        <span>🎯 3 preguntas</span>
+                        <span>⚔️ Jefe: +150 XP</span>
                     </div>
                     <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-2"></div></div>
+                    <div class="module-play-cta" id="cta-2">🔒 BLOQUEADO</div>
                 </div>
 
                 <div class="module-card locked" data-module="3" id="card-modulo3">
                     <div class="module-card-header">
-                        <span class="module-number">03</span>
+                        <span class="module-number">MUNDO 03</span>
                         <span class="module-status" id="status-3">🔒</span>
                     </div>
                     <div class="module-icon">⚡</div>
                     <h3>Accidente, Incidente y Enfermedad</h3>
-                    <p>Clasificación y reporte</p>
+                    <p>Laboratorio · Clasificación y reporte</p>
+                    <div class="module-stars" id="stars-3">☆☆☆</div>
                     <div class="module-meta">
                         <span>⏱ 15 min</span>
-                        <span>🎯 5 preguntas</span>
+                        <span>⚔️ Jefe: +200 XP</span>
                     </div>
                     <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-3"></div></div>
+                    <div class="module-play-cta" id="cta-3">🔒 BLOQUEADO</div>
                 </div>
 
                 <div class="module-card locked" data-module="4" id="card-modulo4">
                     <div class="module-card-header">
-                        <span class="module-number">04</span>
+                        <span class="module-number">MUNDO 04</span>
                         <span class="module-status" id="status-4">🔒</span>
                     </div>
                     <div class="module-icon">⚠️</div>
                     <h3>Actos y Condiciones Inseguras</h3>
-                    <p>Peligro y Riesgo</p>
+                    <p>Campo de Inspección · Peligro y Riesgo</p>
+                    <div class="module-stars" id="stars-4">☆☆☆</div>
                     <div class="module-meta">
                         <span>⏱ 15 min</span>
-                        <span>🎯 5 preguntas</span>
+                        <span>⚔️ Jefe: +200 XP</span>
                     </div>
                     <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-4"></div></div>
+                    <div class="module-play-cta" id="cta-4">🔒 BLOQUEADO</div>
                 </div>
 
                 <div class="module-card locked" data-module="5" id="card-modulo5">
                     <div class="module-card-header">
-                        <span class="module-number">05</span>
+                        <span class="module-number">MUNDO 05</span>
                         <span class="module-status" id="status-5">🔒</span>
                     </div>
                     <div class="module-icon">🛡️</div>
                     <h3>Peligros, Autocuidado y Equipos</h3>
-                    <p>7 tipos de peligros y prevención</p>
+                    <p>Fortaleza · 7 tipos de peligros</p>
+                    <div class="module-stars" id="stars-5">☆☆☆</div>
                     <div class="module-meta">
                         <span>⏱ 15 min</span>
-                        <span>🎯 5 preguntas</span>
+                        <span>⚔️ Jefe: +250 XP</span>
                     </div>
                     <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-5"></div></div>
+                    <div class="module-play-cta" id="cta-5">🔒 BLOQUEADO</div>
                 </div>
 
                 <div class="module-card locked" data-module="6" id="card-modulo6">
                     <div class="module-card-header">
-                        <span class="module-number">06</span>
+                        <span class="module-number">MUNDO 06</span>
                         <span class="module-status" id="status-6">🔒</span>
                     </div>
-                    <div class="module-icon">👥</div>
-                    <h3>Comités de SST</h3>
-                    <p>COPASST, Convivencia y Equidad</p>
+                    <div class="module-icon">👑</div>
+                    <h3>Comités de SST (Jefe Final)</h3>
+                    <p>Consejo Supremo · COPASST y Equidad</p>
+                    <div class="module-stars" id="stars-6">☆☆☆</div>
                     <div class="module-meta">
                         <span>⏱ 10 min</span>
-                        <span>🎯 3 preguntas</span>
+                        <span>⚔️ Jefe Final: +300 XP</span>
                     </div>
                     <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-6"></div></div>
+                    <div class="module-play-cta" id="cta-6">🔒 BLOQUEADO</div>
                 </div>
             </div>
 
@@ -295,21 +348,48 @@
             </div>
         </section>
 
-        <!-- ============ QUIZ VIEW ============ -->
+        <!-- ============ QUIZ VIEW (BOSS BATTLE) ============ -->
         <section id="view-quiz" class="view">
             <header class="quiz-header">
                 <button class="btn btn-ghost btn-back" id="btn-back-module">
                     <svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>
-                    Volver
+                    Huir
                 </button>
                 <div class="quiz-header-info">
-                    <h2 id="quiz-title">Evaluación</h2>
-                    <p id="quiz-subtitle">Módulo 01</p>
+                    <h2 id="quiz-title">⚔️ Batalla de Jefe</h2>
+                    <p id="quiz-subtitle">Mundo 01</p>
                 </div>
                 <div class="quiz-progress">
                     <span id="quiz-counter">1/5</span>
                 </div>
             </header>
+
+            <!-- Battle Arena HUD -->
+            <div class="battle-hud">
+                <div class="battle-side player-side">
+                    <div class="battle-avatar" id="battle-player-avatar">🛡️</div>
+                    <div class="battle-bars">
+                        <div class="battle-label-row">
+                            <span id="battle-player-name">Agente</span>
+                            <span class="battle-combo hidden" id="battle-combo">🔥 COMBO x2</span>
+                        </div>
+                        <div class="battle-hearts" id="battle-hearts">❤️❤️❤️</div>
+                    </div>
+                </div>
+                <div class="battle-vs">VS</div>
+                <div class="battle-side boss-side">
+                    <div class="battle-bars">
+                        <div class="battle-label-row">
+                            <span id="battle-boss-name">Jefe del Nivel</span>
+                            <span id="battle-boss-hp-text">HP 100%</span>
+                        </div>
+                        <div class="boss-hp-track">
+                            <div class="boss-hp-fill" id="boss-hp-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="battle-avatar boss-avatar" id="battle-boss-icon">👾</div>
+                </div>
+            </div>
 
             <div class="quiz-content" id="quiz-content">
                 <div class="quiz-question">
@@ -319,7 +399,7 @@
                 <div class="quiz-feedback hidden" id="quiz-feedback">
                     <div class="feedback-icon" id="feedback-icon"></div>
                     <p id="feedback-text"></p>
-                    <button class="btn btn-primary" id="btn-next-question">Siguiente pregunta</button>
+                    <button class="btn btn-primary" id="btn-next-question">Siguiente turno</button>
                 </div>
             </div>
 
@@ -332,8 +412,13 @@
         <section id="view-quiz-result" class="view">
             <div class="result-container">
                 <div class="result-icon" id="result-icon"></div>
+                <div class="result-stars" id="result-stars">⭐⭐⭐</div>
                 <h2 id="result-title"></h2>
                 <p id="result-message"></p>
+                <div class="result-rewards" id="result-rewards">
+                    <span class="reward-pill" id="reward-xp">+0 XP</span>
+                    <span class="reward-pill coins" id="reward-coins">+0 🪙</span>
+                </div>
                 <div class="result-score">
                     <div class="score-circle">
                         <span class="score-value" id="score-value">0</span>
@@ -343,16 +428,16 @@
                 <div class="result-details">
                     <div class="result-stat correct">
                         <span class="stat-num" id="correct-count">0</span>
-                        <span>Correctas</span>
+                        <span>Ataques Certeros</span>
                     </div>
                     <div class="result-stat incorrect">
                         <span class="stat-num" id="incorrect-count">0</span>
-                        <span>Incorrectas</span>
+                        <span>Fallos</span>
                     </div>
                 </div>
                 <div class="result-actions">
-                    <button class="btn btn-primary" id="btn-retry-quiz">Reintentar</button>
-                    <button class="btn btn-outline hidden" id="btn-go-dashboard">Ir al Dashboard</button>
+                    <button class="btn btn-primary" id="btn-retry-quiz">🔄 Rejugar Batalla</button>
+                    <button class="btn btn-outline hidden" id="btn-go-dashboard">🗺️ Volver al Mapa</button>
                 </div>
             </div>
         </section>
@@ -465,6 +550,40 @@
             </div>
         </div>
 
+        <!-- ============ ACHIEVEMENTS MODAL ============ -->
+        <div class="modal hidden" id="modal-achievements">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🏆 Sala de Trofeos y Logros</h2>
+                    <button class="modal-close" id="close-achievements-modal">✕</button>
+                </div>
+                <div class="modal-body" id="achievements-list"></div>
+            </div>
+        </div>
+
+        <!-- ============ PROFILE MODAL ============ -->
+        <div class="modal hidden" id="modal-profile">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🎮 Perfil del Jugador</h2>
+                    <button class="modal-close" id="close-profile-modal">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="profile-name-input">Nombre del Jugador (aparece en tu certificado)</label>
+                        <input type="text" id="profile-name-input" class="game-input" placeholder="Tu nombre completo">
+                    </div>
+                    <div class="form-group">
+                        <label>Elige tu Avatar</label>
+                        <div class="avatar-picker" id="avatar-picker"></div>
+                    </div>
+                    <button class="btn btn-primary btn-full" id="btn-save-profile">Guardar Cambios ✓</button>
+                </div>
+            </div>
+        </div>
+
         <!-- ============ FLOATING THEME TOGGLE ============ -->
         <button class="theme-toggle-float" id="theme-toggle-float" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
             <span class="theme-toggle-icon" id="theme-icon-float">☀️</span>
@@ -477,6 +596,7 @@
     <!-- Scripts -->
     <script src="js/progress.js?v=2"></script>
     <script src="js/auth.js?v=2"></script>
+    <script src="js/game.js?v=1"></script>
     <script src="js/activities.js"></script>
     <script src="js/certificate.js"></script>
     <script src="js/modules/modulo1.js"></script>
@@ -485,6 +605,6 @@
     <script src="js/modules/modulo4.js"></script>
     <script src="js/modules/modulo5.js"></script>
     <script src="js/modules/modulo6.js"></script>
-    <script src="js/app.js?v=2"></script>
+    <script src="js/app.js?v=3"></script>
 </body>
 </html>

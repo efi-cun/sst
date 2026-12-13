@@ -6,6 +6,14 @@ const App = (() => {
     let currentModule = null;
     let currentSection = 0;
     let timerInterval = null;
+    let battleState = {
+        lives: 3,
+        maxLives: 3,
+        combo: 0,
+        maxCombo: 0,
+        bossHp: 0,
+        bossMaxHp: 0
+    };
 
     // ============ INITIALIZATION ============
     function init() {
@@ -63,6 +71,18 @@ const App = (() => {
         document.getElementById('login-password').addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
         document.getElementById('reg-password').addEventListener('keydown', e => { if (e.key === 'Enter') handleRegister(); });
 
+        // Game HUD & Modals
+        document.getElementById('btn-sound').addEventListener('click', handleToggleSound);
+        document.getElementById('btn-achievements').addEventListener('click', openAchievementsModal);
+        document.getElementById('close-achievements-modal').addEventListener('click', () => toggleModal('modal-achievements', false));
+        document.querySelector('#modal-achievements .modal-overlay').addEventListener('click', () => toggleModal('modal-achievements', false));
+
+        document.getElementById('btn-profile').addEventListener('click', openProfileModal);
+        document.getElementById('btn-avatar-quick').addEventListener('click', openProfileModal);
+        document.getElementById('close-profile-modal').addEventListener('click', () => toggleModal('modal-profile', false));
+        document.querySelector('#modal-profile .modal-overlay').addEventListener('click', () => toggleModal('modal-profile', false));
+        document.getElementById('btn-save-profile').addEventListener('click', handleSaveProfile);
+
         // Theme toggle
         document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
         document.getElementById('theme-toggle-float').addEventListener('click', toggleTheme);
@@ -90,9 +110,10 @@ const App = (() => {
         showView('dashboard');
         clearInterval(timerInterval);
 
-        document.getElementById('user-greeting').textContent = `Sesión iniciada · ${user.nombre}`;
+        document.getElementById('user-greeting').textContent = `Sesión iniciada · ${GameEngine.getState().playerName}`;
         document.getElementById('date-start').textContent = `Inicio: ${user.progress?.fechaInicio || '—'}`;
 
+        renderGameHUD();
         updateProgress();
         updateModuleCards();
         updateCertificateSection();
@@ -161,33 +182,43 @@ const App = (() => {
         document.getElementById('progress-fill').style.width = `${p.progresoGeneral}%`;
 
         const completed = Object.values(p.modulos).filter(m => m.completado).length;
-        document.getElementById('modules-completed').textContent = `${completed} de 6 módulos completados`;
+        document.getElementById('modules-completed').textContent = `${completed} de 6 mundos conquistados`;
     }
 
     function updateModuleCards() {
         const user = AuthManager.getCurrentUser();
         if (!user) return;
+        const gameState = GameEngine.getState();
 
         for (let i = 1; i <= 6; i++) {
             const card = document.getElementById(`card-modulo${i}`);
             const status = document.getElementById(`status-${i}`);
             const mprogress = document.getElementById(`mprogress-${i}`);
+            const starsEl = document.getElementById(`stars-${i}`);
+            const ctaEl = document.getElementById(`cta-${i}`);
             const moduleStatus = ProgressManager.getModuleStatus(user.cedula || user.userId, i);
+            const stars = gameState.moduleStars[i] || 0;
 
             card.classList.remove('locked', 'in-progress', 'completed');
+            if (starsEl) {
+                starsEl.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+            }
 
             if (moduleStatus === 'completed') {
                 card.classList.add('completed');
                 status.textContent = '✅';
                 mprogress.style.width = '100%';
+                if (ctaEl) ctaEl.textContent = '🔄 REJUGAR NIVEL';
             } else if (moduleStatus === 'available') {
                 card.classList.add('in-progress');
-                status.textContent = '🟡';
+                status.textContent = '⚔️';
                 mprogress.style.width = '0%';
+                if (ctaEl) ctaEl.textContent = '▶ JUGAR NIVEL';
             } else {
                 card.classList.add('locked');
                 status.textContent = '🔒';
                 mprogress.style.width = '0%';
+                if (ctaEl) ctaEl.textContent = '🔒 BLOQUEADO';
             }
         }
 
@@ -197,8 +228,10 @@ const App = (() => {
                 const modNum = parseInt(card.dataset.module);
                 const userId = user.cedula || user.userId;
                 if (ProgressManager.isModuleUnlocked(userId, modNum)) {
+                    GameEngine.SoundFX.click();
                     showModule(modNum);
                 } else {
+                    GameEngine.SoundFX.wrong();
                     card.style.animation = 'shake 0.5s ease';
                     setTimeout(() => card.style.animation = '', 500);
                 }
@@ -226,7 +259,7 @@ const App = (() => {
 
         showView('module');
 
-        document.getElementById('mod-header-num').textContent = `Módulo ${String(moduleNum).padStart(2, '0')}`;
+        document.getElementById('mod-header-num').textContent = `MUNDO ${String(moduleNum).padStart(2, '0')}`;
         document.getElementById('mod-header-title').textContent = mod.titulo;
 
         startTimer(mod.tiempo);
@@ -240,13 +273,21 @@ const App = (() => {
 
         content.innerHTML = section.contenido();
 
+        // Style boss evaluation button inside final section
+        content.querySelectorAll('button[onclick*="startQuiz"]').forEach(btn => {
+            btn.textContent = '⚔️ Enfrentar al Jefe del Mundo';
+        });
+
+        // Award exploration XP on first visit to this section
+        GameEngine.markSectionExplored(currentModule, section.id);
+
         // Update dots
         const dots = document.getElementById('section-dots');
         dots.innerHTML = '';
         mod.secciones.forEach((_, i) => {
             const dot = document.createElement('span');
             dot.className = `section-dot ${i === currentSection ? 'active' : ''} ${i < currentSection ? 'completed' : ''}`;
-            dot.onclick = () => { currentSection = i; renderSection(); };
+            dot.onclick = () => { GameEngine.SoundFX.click(); currentSection = i; renderSection(); };
             dots.appendChild(dot);
         });
 
@@ -254,9 +295,9 @@ const App = (() => {
         document.getElementById('btn-prev-section').disabled = currentSection === 0;
         const nextBtn = document.getElementById('btn-next-section');
         if (currentSection === mod.secciones.length - 1) {
-            nextBtn.textContent = 'Finalizar ✓';
+            nextBtn.textContent = 'Volver al Mapa 🗺️';
         } else {
-            nextBtn.textContent = 'Siguiente →';
+            nextBtn.textContent = 'Siguiente Zona →';
         }
 
         // Init drag & drop if needed
@@ -308,7 +349,7 @@ const App = (() => {
         }, 1000);
     }
 
-    // ============ QUIZ ============
+    // ============ QUIZ (BOSS BATTLE) ============
     async function startQuiz(moduleNum) {
         currentModule = moduleNum;
         const questions = await ActivitiesEngine.startActivities(moduleNum);
@@ -318,23 +359,84 @@ const App = (() => {
             return;
         }
 
+        const world = GameEngine.WORLDS[moduleNum];
+        const state = GameEngine.getState();
+        battleState = {
+            lives: 3,
+            maxLives: 3,
+            combo: 0,
+            maxCombo: 0,
+            bossHp: questions.length,
+            bossMaxHp: questions.length
+        };
+
+        document.getElementById('battle-player-avatar').textContent = state.avatar;
+        document.getElementById('battle-player-name').textContent = state.playerName;
+        document.getElementById('battle-boss-name').textContent = world ? world.bossName : 'Jefe del Nivel';
+        document.getElementById('battle-boss-icon').textContent = world ? world.bossIcon : '👾';
+        updateBattleHUD();
+
         ActivitiesEngine.setOnCompleteCallback((isCorrect, explanation) => {
             const feedback = document.getElementById('quiz-feedback');
             feedback.classList.remove('hidden', 'correct', 'incorrect');
             feedback.classList.add(isCorrect ? 'correct' : 'incorrect');
-            document.getElementById('feedback-icon').textContent = isCorrect ? '✅' : '❌';
-            document.getElementById('feedback-text').textContent = explanation || (isCorrect ? '¡Correcto!' : 'Incorrecto');
+            document.getElementById('feedback-icon').textContent = isCorrect ? '⚔️' : '💥';
+            document.getElementById('feedback-text').textContent = explanation || (isCorrect ? '¡Golpe certero al jefe!' : '¡El jefe contraatacó!');
+
+            if (isCorrect) {
+                battleState.combo += 1;
+                battleState.maxCombo = Math.max(battleState.maxCombo, battleState.combo);
+                battleState.bossHp = Math.max(0, battleState.bossHp - 1);
+                GameEngine.SoundFX.correct(battleState.combo);
+
+                const bossAvatar = document.getElementById('battle-boss-icon');
+                bossAvatar.classList.remove('hit');
+                void bossAvatar.offsetWidth;
+                bossAvatar.classList.add('hit');
+
+                if (battleState.combo >= 2) {
+                    GameEngine.showFloatingReward(`🔥 COMBO x${battleState.combo}!`, 'combo');
+                } else {
+                    GameEngine.showFloatingReward('⚔️ ¡Golpe Certero!', 'xp');
+                }
+            } else {
+                battleState.combo = 0;
+                battleState.lives = Math.max(0, battleState.lives - 1);
+                GameEngine.SoundFX.wrong();
+                GameEngine.showFloatingReward('💔 -1 Vida', 'damage');
+            }
+
+            updateBattleHUD();
 
             const isLast = !ActivitiesEngine.nextItem();
             const nextBtn = document.getElementById('btn-next-question');
-            nextBtn.textContent = isLast ? 'Ver Resultados' : 'Siguiente pregunta';
+            nextBtn.textContent = isLast ? 'Ver Resultado de Batalla 🏆' : 'Siguiente Turno →';
         });
 
         showView('quiz');
-        document.getElementById('quiz-title').textContent = 'Evaluación';
-        document.getElementById('quiz-subtitle').textContent = `Módulo ${String(moduleNum).padStart(2, '0')} — ${modules[moduleNum].titulo}`;
+        document.getElementById('quiz-title').textContent = `⚔️ ${world ? world.bossName : 'Batalla de Jefe'}`;
+        document.getElementById('quiz-subtitle').textContent = `Mundo ${String(moduleNum).padStart(2, '0')} — ${modules[moduleNum].titulo}`;
 
         renderQuestion();
+    }
+
+    function updateBattleHUD() {
+        const hearts = '❤️'.repeat(battleState.lives) + '🖤'.repeat(Math.max(0, battleState.maxLives - battleState.lives));
+        document.getElementById('battle-hearts').textContent = hearts;
+
+        const hpPct = battleState.bossMaxHp > 0
+            ? Math.round((battleState.bossHp / battleState.bossMaxHp) * 100)
+            : 0;
+        document.getElementById('boss-hp-fill').style.width = `${hpPct}%`;
+        document.getElementById('battle-boss-hp-text').textContent = `HP ${hpPct}%`;
+
+        const comboEl = document.getElementById('battle-combo');
+        if (battleState.combo >= 2) {
+            comboEl.textContent = `🔥 COMBO x${battleState.combo}`;
+            comboEl.classList.remove('hidden');
+        } else {
+            comboEl.classList.add('hidden');
+        }
     }
 
     function renderQuestion() {
@@ -365,6 +467,7 @@ const App = (() => {
         showView('quiz-result');
 
         const icon = document.getElementById('result-icon');
+        const starsEl = document.getElementById('result-stars');
         const title = document.getElementById('result-title');
         const message = document.getElementById('result-message');
         const scoreValue = document.getElementById('score-value');
@@ -374,30 +477,121 @@ const App = (() => {
         document.getElementById('correct-count').textContent = results.score;
         document.getElementById('incorrect-count').textContent = results.total - results.score;
 
-        if (results.passed) {
-            icon.textContent = '🎉';
-            title.textContent = '¡Aprobado!';
-            message.textContent = 'Excelente trabajo. Has superado la evaluación de este módulo.';
-            scoreCircle.classList.remove('fail');
-        } else {
-            icon.textContent = '😔';
-            title.textContent = 'No aprobado';
-            message.textContent = `Necesitas un ${QuizEngine.getPassScore()}% para aprobar. ¡Puedes intentarlo de nuevo!`;
-            scoreCircle.classList.add('fail');
-        }
-
         const dashBtn = document.getElementById('btn-go-dashboard');
+        let allPassed = false;
         if (results.passed) {
             const user = AuthManager.getCurrentUser();
-            ProgressManager.completeModule(user.cedula || user.userId, currentModule, results.percent);
-            dashBtn.classList.remove('hidden');
+            const userId = user.cedula || user.userId;
+            ProgressManager.completeModule(userId, currentModule, results.percent);
+            allPassed = ProgressManager.isCourseComplete(userId);
+        }
 
-            if (results.percent === 100) {
-                launchConfetti();
-            }
+        const outcome = GameEngine.recordBattleOutcome(
+            currentModule,
+            results.percent,
+            battleState.maxCombo,
+            allPassed
+        );
+
+        starsEl.textContent = '⭐'.repeat(outcome.stars) + '☆'.repeat(3 - outcome.stars);
+        document.getElementById('reward-xp').textContent = `+${outcome.xpEarned} XP`;
+        document.getElementById('reward-coins').textContent = `+${outcome.coinsEarned} 🪙`;
+
+        if (results.passed) {
+            icon.textContent = '🏆';
+            title.textContent = '¡Jefe Derrotado!';
+            message.textContent = '¡Victoria! Has conquistado este mundo y desbloqueado el siguiente desafío.';
+            scoreCircle.classList.remove('fail');
+            dashBtn.classList.remove('hidden');
+            launchConfetti();
         } else {
+            icon.textContent = '💥';
+            title.textContent = '¡El Jefe Resistió!';
+            message.textContent = `Necesitas al menos ${ActivitiesEngine.getPassScore()}% de precisión para derrotar al jefe. ¡Inténtalo de nuevo!`;
+            scoreCircle.classList.add('fail');
             dashBtn.classList.add('hidden');
         }
+    }
+
+    // ============ GAME HUD & MODALS ============
+    function renderGameHUD() {
+        const state = GameEngine.getState();
+        const levelInfo = GameEngine.getLevelInfo(state.xp);
+        const totalStars = Object.values(state.moduleStars || {}).reduce((acc, s) => acc + s, 0);
+
+        document.getElementById('hud-avatar').textContent = state.avatar;
+        document.getElementById('hud-level').textContent = `NV ${levelInfo.level}`;
+        document.getElementById('hud-player-name').textContent = state.playerName;
+        document.getElementById('hud-rank-title').textContent = `${levelInfo.badge} ${levelInfo.title}`;
+        document.getElementById('hud-xp-fill').style.width = `${levelInfo.progressPercent}%`;
+        document.getElementById('hud-xp-text').textContent = levelInfo.nextXp
+            ? `${state.xp} / ${levelInfo.nextXp} XP`
+            : `${state.xp} XP (MÁX)`;
+        document.getElementById('hud-stars-total').textContent = `⭐ ${totalStars} / 18`;
+        document.getElementById('hud-coins').textContent = state.coins;
+        document.getElementById('hud-best-streak').textContent = state.bestStreak;
+        document.getElementById('achievements-count').textContent = `${state.achievements.length}/${GameEngine.ACHIEVEMENTS.length}`;
+        document.getElementById('sound-icon').textContent = state.muted ? '🔇' : '🔊';
+    }
+
+    function handleToggleSound() {
+        GameEngine.toggleMute();
+        renderGameHUD();
+    }
+
+    function openAchievementsModal() {
+        GameEngine.SoundFX.click();
+        const unlocked = GameEngine.getState().achievements;
+        const container = document.getElementById('achievements-list');
+        container.innerHTML = `<div class="achievements-grid">${GameEngine.ACHIEVEMENTS.map(a => {
+            const isUnlocked = unlocked.includes(a.id);
+            return `
+                <div class="achievement-item ${isUnlocked ? 'unlocked' : 'locked'}">
+                    <div class="achievement-icon">${isUnlocked ? a.icon : '🔒'}</div>
+                    <div class="achievement-info">
+                        <strong>${a.title}</strong>
+                        <p>${a.desc}</p>
+                    </div>
+                    <span class="achievement-xp">+${a.xp} XP</span>
+                </div>
+            `;
+        }).join('')}</div>`;
+        toggleModal('modal-achievements', true);
+    }
+
+    let selectedAvatar = null;
+    function openProfileModal() {
+        GameEngine.SoundFX.click();
+        const state = GameEngine.getState();
+        selectedAvatar = state.avatar;
+        document.getElementById('profile-name-input').value = state.playerName;
+
+        const picker = document.getElementById('avatar-picker');
+        picker.innerHTML = GameEngine.AVATARS.map(av => `
+            <button type="button" class="avatar-option ${av.icon === selectedAvatar ? 'selected' : ''}" data-avatar="${av.icon}">
+                <span>${av.icon}</span>
+                <span>${av.label}</span>
+            </button>
+        `).join('');
+
+        picker.querySelectorAll('.avatar-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                GameEngine.SoundFX.click();
+                selectedAvatar = btn.dataset.avatar;
+                picker.querySelectorAll('.avatar-option').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+            });
+        });
+
+        toggleModal('modal-profile', true);
+    }
+
+    function handleSaveProfile() {
+        const nameInput = document.getElementById('profile-name-input').value.trim();
+        GameEngine.updateProfile(nameInput || 'Colaborador CUN', selectedAvatar);
+        GameEngine.SoundFX.xp();
+        toggleModal('modal-profile', false);
+        showDashboard();
     }
 
     // ============ CERTIFICATE ============
@@ -405,8 +599,9 @@ const App = (() => {
         const user = AuthManager.getCurrentUser();
         if (!user) return;
 
+        const gameUser = { ...user, nombre: GameEngine.getState().playerName };
         const progress = ProgressManager.getUserProgress(user.cedula || user.userId);
-        const certData = CertificateGenerator.generateCertificate(user, progress);
+        const certData = CertificateGenerator.generateCertificate(gameUser, progress);
 
         document.getElementById('cert-name').textContent = certData.name;
         document.getElementById('cert-id').textContent = certData.cedula;
@@ -421,8 +616,9 @@ const App = (() => {
         const user = AuthManager.getCurrentUser();
         if (!user) return;
 
+        const gameUser = { ...user, nombre: GameEngine.getState().playerName };
         const progress = ProgressManager.getUserProgress(user.cedula || user.userId);
-        const certData = CertificateGenerator.generateCertificate(user, progress);
+        const certData = CertificateGenerator.generateCertificate(gameUser, progress);
         CertificateGenerator.downloadPDF(certData);
     }
 
@@ -519,8 +715,7 @@ const App = (() => {
     // ============ THEME MANAGEMENT ============
     function initTheme() {
         const saved = localStorage.getItem('sst_cun_theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = saved || (prefersDark ? 'dark' : 'light');
+        const theme = saved || 'dark';
         applyTheme(theme);
     }
 
