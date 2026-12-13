@@ -99,6 +99,7 @@ const GameEngine = (() => {
             coins: 0,
             bestStreak: 0,
             exploredSections: [],
+            exploredHiddenItems: [],
             moduleStars: {},
             achievements: [],
             muted: false
@@ -256,6 +257,23 @@ const GameEngine = (() => {
         return true;
     }
 
+    function isHiddenExplored(key) {
+        const items = getState().exploredHiddenItems || [];
+        return items.includes(key);
+    }
+
+    function markHiddenExplored(key) {
+        const state = getState();
+        if (!state.exploredHiddenItems) state.exploredHiddenItems = [];
+        if (state.exploredHiddenItems.includes(key)) return false;
+
+        state.exploredHiddenItems.push(key);
+        saveState(state);
+        SoundFX.xp();
+        addRewards(5, 2, '+5 XP · ¡Secreto descubierto!');
+        return true;
+    }
+
     function unlockAchievement(id) {
         const state = getState();
         if (state.achievements.includes(id)) return false;
@@ -376,6 +394,8 @@ const GameEngine = (() => {
         SoundFX,
         addRewards,
         markSectionExplored,
+        isHiddenExplored,
+        markHiddenExplored,
         unlockAchievement,
         recordBattleOutcome,
         updateProfile,

@@ -740,6 +740,110 @@
     flex-shrink: 0;
 }
 
+/* ============ NEON DISCOVERY GUIDES (HIDDEN CONTENT) ============ */
+@keyframes neonCardPulse {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(0, 245, 212, 0.55), 0 0 18px rgba(0, 212, 255, 0.35), inset 0 0 10px rgba(0, 245, 212, 0.16);
+    }
+    50% {
+        box-shadow: 0 0 16px rgba(0, 245, 212, 0.95), 0 0 32px rgba(0, 212, 255, 0.65), inset 0 0 16px rgba(0, 245, 212, 0.28);
+    }
+}
+
+@keyframes neonSvgPulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 4px rgba(0, 245, 212, 0.7)) drop-shadow(0 0 8px rgba(0, 212, 255, 0.45));
+    }
+    50% {
+        filter: drop-shadow(0 0 8px rgba(0, 245, 212, 1)) drop-shadow(0 0 18px rgba(0, 212, 255, 0.85));
+    }
+}
+
+@keyframes neonAmberPulse {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(241, 143, 1, 0.55), 0 0 18px rgba(245, 166, 35, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 16px rgba(241, 143, 1, 0.95), 0 0 30px rgba(245, 166, 35, 0.65);
+    }
+}
+
+/* Flip cards with hidden back content */
+.flip-card.neon-guide .flip-card-front {
+    border: 2px solid #00f5d4;
+    animation: neonCardPulse 2s ease-in-out infinite;
+}
+
+.flip-card.neon-guide .flip-hint {
+    opacity: 1;
+    color: #00f5d4;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(0, 245, 212, 0.8);
+}
+
+.flip-card.neon-explored .flip-card-front {
+    border: 2px solid rgba(46, 204, 113, 0.65);
+}
+
+/* Closed accordions hiding body content */
+.accordion.neon-guide {
+    border: 2px solid #00f5d4;
+    animation: neonCardPulse 2.2s ease-in-out infinite;
+}
+
+.accordion.neon-guide .accordion-arrow {
+    color: #00d4ff;
+    text-shadow: 0 0 8px rgba(0, 212, 255, 0.8);
+    font-weight: 700;
+}
+
+.accordion.neon-guide .accordion-arrow::before {
+    content: '✨ Clic · ';
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #00d4ff;
+}
+
+.accordion.neon-explored {
+    border-color: rgba(46, 204, 113, 0.5);
+}
+
+/* SVG Mind map & Concept map nodes with hidden popup info */
+.mind-map-svg .mm-node[data-info].neon-guide,
+.concept-map-svg .cm-box[data-info].neon-guide {
+    opacity: 1;
+    animation: neonSvgPulse 2s ease-in-out infinite;
+}
+
+.mind-map-svg .mm-node[data-info].neon-explored,
+.concept-map-svg .cm-box[data-info].neon-explored {
+    opacity: 1;
+    animation: none;
+    filter: drop-shadow(0 0 4px rgba(46, 204, 113, 0.55));
+}
+
+/* Unvisited tabs hiding tab panels */
+.tab-btn.neon-guide {
+    border: 1.5px solid rgba(0, 245, 212, 0.75);
+    animation: neonCardPulse 2.1s ease-in-out infinite;
+    color: var(--text);
+}
+
+/* Interactive scenario cards & video popup buttons */
+.scenario-card.neon-guide {
+    border: 2px solid rgba(241, 143, 1, 0.85);
+    animation: fadeInUp 0.4s ease-out both, neonAmberPulse 2.2s ease-in-out 0.4s infinite;
+}
+
+.scenario-card.neon-explored {
+    border: 2px solid rgba(46, 204, 113, 0.55);
+}
+
+button[onclick*="openVideoPopup"].neon-guide {
+    border: 2px solid #00f5d4;
+    animation: neonCardPulse 2s ease-in-out infinite;
+}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width: 680px) {
     .player-hud {

@@ -329,8 +329,9 @@ const App = (() => {
         // Init scroll reveal
         initRevealAnimations();
 
-        // Init mind map / concept map popups
+        // Init mind map / concept map popups & neon discovery guides
         initMapPopups();
+        initNeonGuides();
     }
 
     function navigateSection(direction) {
@@ -826,22 +827,77 @@ const App = (() => {
             overlay.classList.remove('active');
         });
 
-        // Attach click to all nodes with data-info is removed to prevent duplicate modals.
-        /*
+        // Attach popup handler to SVG map nodes that do not already have inline onclick (Modules 2 & 3)
         document.querySelectorAll('.mm-node[data-info], .cm-box[data-info]').forEach(node => {
             node.style.cursor = 'pointer';
-            node.addEventListener('click', () => {
-                const icon = node.getAttribute('data-icon') || '💡';
-                const title = node.getAttribute('data-title') || '';
-                const info = node.getAttribute('data-info') || '';
+            if (!node.getAttribute('onclick')) {
+                node.addEventListener('click', () => {
+                    const icon = node.getAttribute('data-icon') || '💡';
+                    const title = node.getAttribute('data-title') || '';
+                    const info = node.getAttribute('data-info') || '';
+                    showInfoModal(title, info, icon);
+                });
+            }
+        });
+    }
 
-                document.getElementById('mm-popup-icon').textContent = icon;
-                document.getElementById('mm-popup-title').textContent = title;
-                document.getElementById('mm-popup-text').textContent = info;
-                overlay.classList.add('active');
+    // ============ NEON DISCOVERY GUIDES ============
+    function initNeonGuides() {
+        const prefix = `m${currentModule}-s${currentSection}`;
+
+        function bindNeonTarget(el, key, triggerEl = el) {
+            if (GameEngine.isHiddenExplored(key)) {
+                el.classList.add('neon-explored');
+            } else {
+                el.classList.add('neon-guide');
+            }
+            triggerEl.addEventListener('click', () => {
+                el.classList.remove('neon-guide');
+                el.classList.add('neon-explored');
+                GameEngine.markHiddenExplored(key);
+            });
+        }
+
+        document.querySelectorAll('#module-content .flip-card').forEach((card, i) => {
+            bindNeonTarget(card, `${prefix}-flip-${i}`);
+        });
+
+        document.querySelectorAll('#module-content .accordion').forEach((acc, i) => {
+            const header = acc.querySelector('.accordion-header') || acc;
+            bindNeonTarget(acc, `${prefix}-acc-${i}`, header);
+        });
+
+        document.querySelectorAll('#module-content .mm-node[data-info], #module-content .cm-box[data-info]').forEach((node, i) => {
+            bindNeonTarget(node, `${prefix}-node-${i}`);
+        });
+
+        document.querySelectorAll('#module-content .tab-btn').forEach((btn, i) => {
+            if (btn.classList.contains('active')) {
+                btn.classList.add('neon-explored');
+            } else {
+                bindNeonTarget(btn, `${prefix}-tab-${i}`);
+            }
+        });
+
+        document.querySelectorAll('#module-content .scenario-card').forEach((card, i) => {
+            const key = `${prefix}-scen-${i}`;
+            if (GameEngine.isHiddenExplored(key)) {
+                card.classList.add('neon-explored');
+            } else {
+                card.classList.add('neon-guide');
+            }
+            card.querySelectorAll('.scenario-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    card.classList.remove('neon-guide');
+                    card.classList.add('neon-explored');
+                    GameEngine.markHiddenExplored(key);
+                });
             });
         });
-        */
+
+        document.querySelectorAll('#module-content button[onclick*="openVideoPopup"]').forEach((btn, i) => {
+            bindNeonTarget(btn, `${prefix}-vid-${i}`);
+        });
     }
 
     // ============ VIDEO POPUP ============
