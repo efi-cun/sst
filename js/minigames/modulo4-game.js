@@ -1,69 +1,63 @@
 /* ========================================
-   Module 4 Mini-Game — "Detective de Riesgos"
-   Interactive Scene Inspection & GTC 45 Game
+   Module 4 Mini-Game — "Tiro al Blanco SST"
+   Moving Bullseye Shooting Range (Actos, Condiciones & GTC 45)
    ======================================== */
 const Modulo4Game = (() => {
     const WAVES = [
         {
-            prompt: 'INSPECCIÓN 1: Detectaste "💧 Piso mojado sin señalizar" en el pasillo. ¿Qué es?',
-            spot: { x: 165, y: 245, icon: '💧', label: 'Piso mojado' },
+            prompt: 'BLANCO 1: "💧 Piso mojado sin señalizar" — ¡Dispara al blanco correcto!',
             options: [
-                { key: 'A', label: 'Acto Inseguro (comportamiento del trabajador)', short: 'Acto Inseguro' },
-                { key: 'C', label: 'Condición Insegura (circunstancia del entorno)', short: 'Condición Insegura' }
+                { key: '1', label: 'Acto Inseguro (comportamiento del trabajador)', short: 'Acto Inseguro' },
+                { key: '2', label: 'Condición Insegura (circunstancia del entorno)', short: 'Condición Insegura' }
             ],
             correctIndex: 1,
-            explanation: '¡Buen ojo! Un piso mojado sin señalizar es una Condición Insegura del entorno.'
+            explanation: '¡En el centro! Un piso mojado sin señalizar es una Condición Insegura del entorno.'
         },
         {
-            prompt: 'INSPECCIÓN 2: Observas a un operario "👷 Sin usar sus EPP". ¿Cómo se clasifica?',
-            spot: { x: 380, y: 185, icon: '🪖', label: 'No usar EPP' },
+            prompt: 'BLANCO 2: "👷 Trabajador sin usar sus EPP" — ¡Apunta y dispara!',
             options: [
-                { key: 'A', label: 'Acto Inseguro (omisión o comportamiento humano)', short: 'Acto Inseguro' },
-                { key: 'C', label: 'Condición Insegura (falla física del área)', short: 'Condición Insegura' }
+                { key: '1', label: 'Acto Inseguro (omisión o comportamiento humano)', short: 'Acto Inseguro' },
+                { key: '2', label: 'Condición Insegura (falla física del área)', short: 'Condición Insegura' }
             ],
             correctIndex: 0,
-            explanation: '¡Exacto! No usar los EPP es un Acto Inseguro del trabajador.'
+            explanation: '¡Diana perfecta! No usar los EPP es un Acto Inseguro del colaborador.'
         },
         {
-            prompt: 'INSPECCIÓN 3: En el tablero hay "⚡ Cables eléctricos expuestos". ¿Qué es?',
-            spot: { x: 605, y: 150, icon: '⚡', label: 'Cables expuestos' },
+            prompt: 'BLANCO 3: "⚡ Cables eléctricos expuestos" — ¡Dispara a su clasificación!',
             options: [
-                { key: 'A', label: 'Acto Inseguro', short: 'Acto Inseguro' },
-                { key: 'C', label: 'Condición Insegura', short: 'Condición Insegura' }
+                { key: '1', label: 'Acto Inseguro', short: 'Acto Inseguro' },
+                { key: '2', label: 'Condición Insegura', short: 'Condición Insegura' }
             ],
             correctIndex: 1,
-            explanation: '¡Detectado! Un cable expuesto es una Condición Insegura en la instalación.'
+            explanation: '¡Tiro certero! Un cable expuesto es una Condición Insegura en la instalación.'
         },
         {
-            prompt: 'INSPECCIÓN 4: Un colaborador "🪑 No usa los elementos ergonómicos adecuadamente". ¿Qué es?',
-            spot: { x: 265, y: 170, icon: '🪑', label: 'Mala postura' },
+            prompt: 'BLANCO 4: "🪑 No usar elementos ergonómicos adecuadamente" — ¡Dispara!',
             options: [
-                { key: 'A', label: 'Acto Inseguro', short: 'Acto Inseguro' },
-                { key: 'C', label: 'Condición Insegura', short: 'Condición Insegura' }
+                { key: '1', label: 'Acto Inseguro', short: 'Acto Inseguro' },
+                { key: '2', label: 'Condición Insegura', short: 'Condición Insegura' }
             ],
             correctIndex: 0,
-            explanation: '¡Correcto! Es un comportamiento inadecuado del colaborador (Acto Inseguro).'
+            explanation: '¡Excelente puntería! Es un comportamiento inadecuado del trabajador (Acto Inseguro).'
         },
         {
-            prompt: 'ESCÁNER GTC 45: ¿Cómo se define un PELIGRO según la GTC 45?',
-            spot: { x: 490, y: 215, icon: '☢️', label: 'GTC 45' },
+            prompt: 'BLANCO GTC 45: ¿Cómo se define un PELIGRO según la GTC 45?',
             options: [
                 { key: '1', label: 'Fuente, situación o acto con potencial de daño', short: 'Potencial de daño' },
                 { key: '2', label: 'Solo la probabilidad matemática de caer', short: 'Solo probabilidad' },
                 { key: '3', label: 'Únicamente la severidad de una lesión', short: 'Solo severidad' }
             ],
             correctIndex: 0,
-            explanation: '¡Preciso! Peligro es la fuente, situación o acto con potencial de daño.'
+            explanation: '¡Diana GTC 45! Peligro es la fuente, situación o acto con potencial de daño.'
         },
         {
-            prompt: 'FÓRMULA GTC 45: El RIESGO es la combinación de probabilidad y severidad.',
-            spot: { x: 380, y: 135, icon: '📐', label: 'Prob × Sev' },
+            prompt: 'TIRO FINAL: El RIESGO es la combinación de probabilidad y severidad.',
             options: [
-                { key: 'V', label: 'VERDADERO — Riesgo = Probabilidad × Severidad', short: 'VERDADERO' },
-                { key: 'F', label: 'FALSO — No depende de la probabilidad', short: 'FALSO' }
+                { key: '1', label: 'VERDADERO — Riesgo = Probabilidad × Severidad', short: 'VERDADERO' },
+                { key: '2', label: 'FALSO — No depende de la probabilidad', short: 'FALSO' }
             ],
             correctIndex: 0,
-            explanation: '¡Inspección aprobada! Riesgo = Probabilidad × Severidad según la GTC 45.'
+            explanation: '¡Tiro ganador! Riesgo = Probabilidad × Severidad según la GTC 45.'
         }
     ];
 
@@ -88,7 +82,7 @@ const Modulo4Game = (() => {
             height: HEIGHT,
             totalWaves: WAVES.length,
             timePerWave: WAVE_TIME,
-            hintHtml: '🔍 Apunta la lupa sobre la escena y selecciona tu dictamen con <strong>clic</strong> o teclas <strong>1 · 2 · 3</strong>.'
+            hintHtml: '🎯 Apunta con el <strong>mouse / dedo</strong> y haz <strong>clic</strong> sobre el blanco móvil correcto (o pulsa <strong>1 · 2 · 3</strong>).'
         });
         ctx = canvas.getContext('2d');
 
@@ -101,8 +95,10 @@ const Modulo4Game = (() => {
             timeLeft: WAVE_TIME,
             locked: false,
             finished: false,
-            mouse: { x: WIDTH / 2, y: HEIGHT / 2 },
-            badges: [],
+            aim: { x: WIDTH / 2, y: HEIGHT / 2 },
+            targets: [],
+            darts: [],
+            stars: ArcadeBase.createStars(30, WIDTH, HEIGHT),
             particles: []
         };
 
@@ -121,24 +117,31 @@ const Modulo4Game = (() => {
         state.waveIndex = idx;
         state.timeLeft = WAVE_TIME;
         state.locked = false;
+        state.darts = [];
 
         ArcadeBase.updateMissionHeader(idx + 1, WAVES.length, wave.prompt, state.timeLeft);
 
         const count = wave.options.length;
-        const margin = count === 2 ? 210 : 120;
+        const margin = count === 2 ? 210 : 145;
         const span = WIDTH - margin * 2;
-        state.badges = wave.options.map((opt, i) => ({
-            index: i,
-            key: opt.key,
-            short: opt.short,
-            x: count === 1 ? WIDTH / 2 : margin + (span / (count - 1)) * i,
-            y: 316,
-            w: count === 2 ? 250 : 210,
-            h: 60,
-            color: ArcadeBase.COLORS[i % ArcadeBase.COLORS.length]
-        }));
+        state.targets = wave.options.map((opt, i) => {
+            const baseX = count === 1 ? WIDTH / 2 : margin + (span / (count - 1)) * i;
+            return {
+                index: i,
+                key: opt.key,
+                short: opt.short,
+                baseX,
+                x: baseX,
+                y: count === 3 && i === 1 ? 128 : 178,
+                radius: 42,
+                phase: i * 1.9,
+                speed: 1.5 + i * 0.35,
+                color: ArcadeBase.COLORS[i % ArcadeBase.COLORS.length],
+                hit: false
+            };
+        });
 
-        ArcadeBase.renderOptionButtons(wave.options, pickAnswer);
+        ArcadeBase.renderOptionButtons(wave.options, shootTarget);
         notifyHud();
 
         clearInterval(timerId);
@@ -150,16 +153,29 @@ const Modulo4Game = (() => {
         }, 1000);
     }
 
-    function pickAnswer(idx) {
+    function shootTarget(idx) {
         if (!state || state.locked || state.finished) return;
+        const t = state.targets[idx];
+        if (!t) return;
+
         state.locked = true;
         clearInterval(timerId);
+        t.hit = true;
+
+        // Visual dart trail from bottom launcher to target center
+        state.darts.push({
+            x1: WIDTH / 2,
+            y1: HEIGHT - 18,
+            x2: t.x,
+            y2: t.y,
+            life: 1.2
+        });
 
         const wave = WAVES[state.waveIndex];
         const isCorrect = idx === wave.correctIndex;
 
         ArcadeBase.markOptionButtons(idx, wave.correctIndex);
-        ArcadeBase.spawnParticles(state.particles, wave.spot.x, wave.spot.y, isCorrect ? '#2ECC71' : '#E74C3C', 24);
+        ArcadeBase.spawnParticles(state.particles, t.x, t.y, isCorrect ? '#2ECC71' : '#E74C3C', 28);
 
         if (isCorrect) {
             state.score += 1;
@@ -233,20 +249,21 @@ const Modulo4Game = (() => {
 
     function onPointerMove(e) {
         if (!state) return;
-        state.mouse = ArcadeBase.getCanvasPos(canvas, e.clientX, e.clientY, WIDTH, HEIGHT);
+        state.aim = ArcadeBase.getCanvasPos(canvas, e.clientX, e.clientY, WIDTH, HEIGHT);
     }
 
     function onCanvasClick(e) {
         if (!state || state.locked || state.finished) return;
         const pos = ArcadeBase.getCanvasPos(canvas, e.clientX, e.clientY, WIDTH, HEIGHT);
-        for (const b of state.badges) {
-            if (
-                pos.x >= b.x - b.w / 2 &&
-                pos.x <= b.x + b.w / 2 &&
-                pos.y >= b.y - b.h / 2 &&
-                pos.y <= b.y + b.h / 2
-            ) {
-                pickAnswer(b.index);
+        for (const t of state.targets) {
+            const distCircle = Math.hypot(pos.x - t.x, pos.y - t.y);
+            const inSign =
+                pos.x >= t.x - 108 &&
+                pos.x <= t.x + 108 &&
+                pos.y >= t.y + 42 &&
+                pos.y <= t.y + 84;
+            if (distCircle <= t.radius + 10 || inSign) {
+                shootTarget(t.index);
                 return;
             }
         }
@@ -255,9 +272,10 @@ const Modulo4Game = (() => {
     function onKeyDown(e) {
         if (!state || state.locked || state.finished) return;
         if (!document.getElementById('view-quiz')?.classList.contains('active')) return;
-        if (e.key === '1') pickAnswer(0);
-        if (e.key === '2') pickAnswer(1);
-        if (e.key === '3') pickAnswer(2);
+        const num = parseInt(e.key, 10);
+        if (num >= 1 && num <= state.targets.length) {
+            shootTarget(num - 1);
+        }
     }
 
     function bindEvents() {
@@ -273,99 +291,142 @@ const Modulo4Game = (() => {
         if (!state || state.finished || !ctx) return;
         const dt = Math.min((ts - lastTs) / 16.67, 2.5);
         lastTs = ts;
+        update(dt, ts / 1000);
         draw(dt, ts / 1000);
         rafId = requestAnimationFrame(loop);
     }
 
-    function draw(dt, timeSec) {
-        ArcadeBase.drawBackground(ctx, null, WIDTH, HEIGHT, dt, '#121824', '#1d2738', 'rgba(93, 173, 226, 0.08)');
+    function update(dt, timeSec) {
+        if (!state.locked) {
+            for (const t of state.targets) {
+                t.x = t.baseX + Math.sin(timeSec * t.speed + t.phase) * 34;
+            }
+        }
+        state.darts = state.darts.filter(d => {
+            d.life -= 0.05 * dt;
+            return d.life > 0;
+        });
+    }
 
-        // Illustrated Office / Workshop background shapes
-        ctx.fillStyle = 'rgba(255,255,255,0.04)';
-        ArcadeBase.roundRect(ctx, 40, 40, 680, 225, 16);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    function drawBullseye(t) {
+        const rings = [
+            { r: t.radius, c: t.color },
+            { r: t.radius * 0.72, c: '#FFFFFF' },
+            { r: t.radius * 0.44, c: '#E74C3C' },
+            { r: t.radius * 0.18, c: '#FFD166' }
+        ];
+        for (const ring of rings) {
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, ring.r, 0, Math.PI * 2);
+            ctx.fillStyle = ring.c;
+            ctx.fill();
+        }
+        ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, t.radius, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Floor horizon line
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-        ctx.beginPath();
-        ctx.moveTo(40, 210);
-        ctx.lineTo(720, 210);
-        ctx.stroke();
+        // Sign board attached below the bullseye
+        const signW = 216;
+        const signH = 42;
+        const left = t.x - signW / 2;
+        const top = t.y + t.radius + 8;
 
-        // Ambient props (desk, electrical panel, wet floor zone)
-        ctx.fillStyle = 'rgba(46, 134, 171, 0.25)';
-        ArcadeBase.roundRect(ctx, 210, 145, 110, 58, 8);
-        ctx.fill();
-        ctx.fillStyle = 'rgba(241, 143, 1, 0.25)';
-        ArcadeBase.roundRect(ctx, 565, 110, 80, 90, 8);
-        ctx.fill();
-
-        // Active Pulsing Risk Hotspot
-        const wave = WAVES[state.waveIndex];
-        const pulse = 32 + Math.sin(timeSec * 5) * 6;
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(wave.spot.x, wave.spot.y, pulse, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(241, 143, 1, 0.22)';
-        ctx.fill();
-        ctx.strokeStyle = '#F18F01';
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
+        ctx.strokeStyle = t.color;
         ctx.lineWidth = 2.5;
+        ArcadeBase.roundRect(ctx, left, top, signW, signH, 10);
+        ctx.fill();
         ctx.stroke();
 
-        ctx.font = '28px sans-serif';
+        // Key circle
+        ctx.fillStyle = t.color;
+        ctx.beginPath();
+        ctx.arc(left + 20, top + signH / 2, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 13px Orbitron, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(wave.spot.icon, wave.spot.x, wave.spot.y - 2);
+        ctx.fillText(t.key, left + 20, top + signH / 2 + 1);
 
-        ctx.fillStyle = '#FFD166';
+        ctx.fillStyle = '#EAF2F8';
         ctx.font = 'bold 15px Inter, sans-serif';
-        ctx.fillText(wave.spot.label, wave.spot.x, wave.spot.y + 44);
-        ctx.restore();
+        ctx.textAlign = 'left';
+        ArcadeBase.drawWrappedText(ctx, t.short, left + 40, top + signH / 2 - 2, signW - 48, 16, 1);
+    }
 
-        // Magnifying Glass Reticle following cursor
-        ctx.save();
-        ctx.strokeStyle = '#00F5D4';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(state.mouse.x, state.mouse.y, 26, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(state.mouse.x + 19, state.mouse.y + 19);
-        ctx.lineTo(state.mouse.x + 34, state.mouse.y + 34);
-        ctx.stroke();
-        ctx.restore();
+    function draw(dt) {
+        ArcadeBase.drawBackground(ctx, state.stars, WIDTH, HEIGHT, dt, '#141a29', '#1e293b', 'rgba(241, 143, 1, 0.08)');
 
-        // Dictamen buttons on bottom of Canvas
-        for (const b of state.badges) {
-            const left = b.x - b.w / 2;
-            const top = b.y - b.h / 2;
+        // Shooting gallery rails
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(30, 128);
+        ctx.lineTo(WIDTH - 30, 128);
+        ctx.moveTo(30, 178);
+        ctx.lineTo(WIDTH - 30, 178);
+        ctx.stroke();
+
+        // Title banner
+        ctx.fillStyle = '#FFD166';
+        ctx.font = 'bold 13px Orbitron, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('GALERÍA DE TIRO AL BLANCO · APUNTA Y DISPARA', WIDTH / 2, 24);
+
+        // Moving Bullseye Targets
+        for (const t of state.targets) {
+            drawBullseye(t);
+        }
+
+        // Flying Dart / Arrow laser
+        for (const d of state.darts) {
             ctx.save();
-            ctx.fillStyle = 'rgba(15, 25, 35, 0.94)';
-            ctx.strokeStyle = b.color;
-            ctx.lineWidth = 2.5;
-            ArcadeBase.roundRect(ctx, left, top, b.w, b.h, 12);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = b.color;
+            ctx.globalAlpha = Math.max(0, Math.min(1, d.life));
+            ctx.strokeStyle = '#00F5D4';
+            ctx.lineWidth = 4;
+            ctx.shadowColor = '#00F5D4';
+            ctx.shadowBlur = 12;
             ctx.beginPath();
-            ctx.arc(left + 22, b.y, 12, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 13px Orbitron, sans-serif';
+            ctx.moveTo(d.x1, d.y1);
+            ctx.lineTo(d.x2, d.y2);
+            ctx.stroke();
+            ctx.font = '24px sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(b.key, left + 22, b.y + 1);
-
-            ctx.fillStyle = '#EAF2F8';
-            ctx.font = 'bold 15px Inter, sans-serif';
-            ctx.textAlign = 'left';
-            ArcadeBase.drawWrappedText(ctx, b.short, left + 44, b.y - 4, b.w - 52, 16);
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🎯', d.x2, d.y2);
             ctx.restore();
         }
+
+        // Bottom Launcher & Crosshair Reticle
+        ctx.save();
+        ctx.fillStyle = '#2E86AB';
+        ctx.strokeStyle = '#00F5D4';
+        ctx.lineWidth = 2;
+        ArcadeBase.roundRect(ctx, WIDTH / 2 - 28, HEIGHT - 32, 56, 28, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = '18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🏹', WIDTH / 2, HEIGHT - 17);
+        ctx.restore();
+
+        // Crosshair following cursor
+        ctx.save();
+        ctx.strokeStyle = '#00F5D4';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(state.aim.x, state.aim.y, 18, 0, Math.PI * 2);
+        ctx.moveTo(state.aim.x - 25, state.aim.y);
+        ctx.lineTo(state.aim.x + 25, state.aim.y);
+        ctx.moveTo(state.aim.x, state.aim.y - 25);
+        ctx.lineTo(state.aim.x, state.aim.y + 25);
+        ctx.stroke();
+        ctx.restore();
 
         ArcadeBase.updateAndDrawParticles(ctx, state.particles, dt);
     }
