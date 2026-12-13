@@ -3,6 +3,20 @@
    ======================================== */
 const App = (() => {
     const modules = { 1: Modulo1, 2: Modulo2, 3: Modulo3, 4: Modulo4, 5: Modulo5, 6: Modulo6 };
+    const arcadeGames = {
+        1: typeof Modulo1Game !== 'undefined' ? Modulo1Game : null,
+        2: typeof Modulo2Game !== 'undefined' ? Modulo2Game : null,
+        3: typeof Modulo3Game !== 'undefined' ? Modulo3Game : null,
+        4: typeof Modulo4Game !== 'undefined' ? Modulo4Game : null,
+        5: typeof Modulo5Game !== 'undefined' ? Modulo5Game : null,
+        6: typeof Modulo6Game !== 'undefined' ? Modulo6Game : null
+    };
+
+    function destroyArcadeGames() {
+        Object.values(arcadeGames).forEach(g => {
+            if (g && typeof g.destroy === 'function') g.destroy();
+        });
+    }
     let currentModule = null;
     let currentSection = 0;
     let timerInterval = null;
@@ -58,7 +72,7 @@ const App = (() => {
 
         // Quiz
         document.getElementById('btn-back-module').addEventListener('click', () => {
-            if (typeof Modulo1Game !== 'undefined') Modulo1Game.destroy();
+            destroyArcadeGames();
             showModule(currentModule);
         });
         document.getElementById('btn-next-question').addEventListener('click', handleNextQuestion);
@@ -104,7 +118,7 @@ const App = (() => {
     }
 
     function showDashboard() {
-        if (typeof Modulo1Game !== 'undefined') Modulo1Game.destroy();
+        destroyArcadeGames();
         let user = AuthManager.getCurrentUser();
         if (!user) {
             AuthManager.ensureGuestSession();
@@ -356,7 +370,7 @@ const App = (() => {
     // ============ QUIZ (BOSS BATTLE) ============
     async function startQuiz(moduleNum) {
         currentModule = moduleNum;
-        if (typeof Modulo1Game !== 'undefined') Modulo1Game.destroy();
+        destroyArcadeGames();
 
         const arcadeStage = document.getElementById('arcade-game-stage');
         const questionBox = document.getElementById('quiz-question-box');
@@ -369,17 +383,17 @@ const App = (() => {
         document.getElementById('battle-boss-name').textContent = world ? world.bossName : 'Jefe del Nivel';
         document.getElementById('battle-boss-icon').textContent = world ? world.bossIcon : '👾';
 
-        // Module 1: playable Canvas arcade game instead of static quiz
-        if (moduleNum === 1 && typeof Modulo1Game !== 'undefined') {
+        const gameEngine = arcadeGames[moduleNum];
+        if (gameEngine) {
             questionBox.classList.add('hidden');
             feedbackBox.classList.add('hidden');
             arcadeStage.classList.remove('hidden');
 
             showView('quiz');
-            document.getElementById('quiz-title').textContent = `🚀 Misión Arcade — ${world ? world.bossName : 'Jefe'}`;
-            document.getElementById('quiz-subtitle').textContent = `Mundo 01 — ${modules[1].titulo}`;
+            document.getElementById('quiz-title').textContent = `🎮 Misión Arcade — ${world ? world.bossName : 'Jefe'}`;
+            document.getElementById('quiz-subtitle').textContent = `Mundo ${String(moduleNum).padStart(2, '0')} — ${modules[moduleNum].titulo}`;
 
-            Modulo1Game.start(arcadeStage, {
+            gameEngine.start(arcadeStage, {
                 onWaveUpdate: (hud) => {
                     battleState = {
                         lives: hud.lives,
