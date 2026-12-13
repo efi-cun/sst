@@ -144,12 +144,12 @@ const Modulo2Game = (() => {
             index: i,
             key: opt.key,
             short: opt.short,
-            homeX: 550,
+            homeX: 554,
             homeY: startY + i * gapY,
-            x: 550,
+            x: 554,
             y: startY + i * gapY,
-            w: 224,
-            h: 64,
+            w: 280,
+            h: 72,
             shape: TRAY_SHAPES[i % TRAY_SHAPES.length],
             color: ArcadeBase.COLORS[i % ArcadeBase.COLORS.length]
         }));
@@ -379,7 +379,7 @@ const Modulo2Game = (() => {
         ctx.stroke();
 
         ctx.fillStyle = '#94A3B8';
-        ctx.font = 'bold 11px Orbitron, sans-serif';
+        ctx.font = 'bold 13px Orbitron, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('TABLERO TANGRAM · ESCUDO SST', 186, 44);
         ctx.restore();
@@ -410,14 +410,14 @@ const Modulo2Game = (() => {
                 ctx.restore();
 
                 ctx.fillStyle = '#00F5D4';
-                ctx.font = 'bold 11px Orbitron, sans-serif';
+                ctx.font = 'bold 14px Orbitron, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(WAVES[idx].slotName.toUpperCase(), slot.cx, slot.cy);
             } else {
                 drawPolygon(slot.points, 'rgba(255, 255, 255, 0.04)', 'rgba(148, 163, 184, 0.35)', 1.5, true);
-                ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
-                ctx.font = '600 11px Inter, sans-serif';
+                ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+                ctx.font = '700 14px Inter, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(`${idx + 1}`, slot.cx, slot.cy);
@@ -434,9 +434,9 @@ const Modulo2Game = (() => {
         ctx.stroke();
 
         ctx.fillStyle = '#FFD166';
-        ctx.font = 'bold 11px Orbitron, sans-serif';
+        ctx.font = 'bold 12.5px Orbitron, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('PIEZAS DISPONIBLES (ARRASTRA O TOCA)', 554, 44);
+        ctx.fillText('PIEZAS (ARRASTRA O TOCA)', 554, 44);
         ctx.restore();
 
         // Draw Tray Tangram Pieces (dragged piece last so it floats on top)
@@ -467,15 +467,15 @@ const Modulo2Game = (() => {
             drawPolygon(polyPts, p.color, '#FFFFFF', 1.5);
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 11px Orbitron, sans-serif';
+            ctx.font = 'bold 13px Orbitron, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(p.key, left + 32, p.y + 1);
 
             ctx.fillStyle = '#EAF2F8';
-            ctx.font = '600 13px Inter, sans-serif';
+            ctx.font = 'bold 15px Inter, sans-serif';
             ctx.textAlign = 'left';
-            ArcadeBase.drawWrappedText(ctx, p.short, left + 62, p.y - 4, p.w - 72, 15);
+            ArcadeBase.drawWrappedText(ctx, p.short, left + 64, p.y - 4, p.w - 76, 17);
             ctx.restore();
         }
 

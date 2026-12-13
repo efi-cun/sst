@@ -5,10 +5,10 @@
 const Modulo3Game = (() => {
     const COLS = 7;
     const ROWS = 5;
-    const TILE_W = 86;
-    const TILE_H = 58;
+    const TILE_W = 98;
+    const TILE_H = 60;
     const BOARD_X = (760 - COLS * TILE_W) / 2;
-    const BOARD_Y = 46;
+    const BOARD_Y = 44;
 
     const WAVES = [
         {
@@ -363,9 +363,9 @@ const Modulo3Game = (() => {
 
         // Top HUD label on board
         ctx.fillStyle = '#FFD166';
-        ctx.font = 'bold 11px Orbitron, sans-serif';
+        ctx.font = 'bold 13px Orbitron, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(`TABLERO TÁCTICO · TU PIEZA: ${wave.pieceIcon} ${wave.pieceName.toUpperCase()}`, WIDTH / 2, 22);
+        ctx.fillText(`TABLERO TÁCTICO · TU PIEZA: ${wave.pieceIcon} ${wave.pieceName.toUpperCase()}`, WIDTH / 2, 20);
         ctx.restore();
 
         // Chessboard Squares
@@ -428,11 +428,11 @@ const Modulo3Game = (() => {
 
                 // Badge + short label
                 ctx.fillStyle = color;
-                ArcadeBase.roundRect(ctx, sx + 4, sy + TILE_H - 20, TILE_W - 8, 17, 6);
+                ArcadeBase.roundRect(ctx, sx + 3, sy + TILE_H - 23, TILE_W - 6, 20, 6);
                 ctx.fill();
                 ctx.fillStyle = '#FFFFFF';
-                ctx.font = 'bold 9.5px Inter, sans-serif';
-                ctx.fillText(`${wave.options[i].key}: ${wave.options[i].short}`, dest.x, sy + TILE_H - 11);
+                ctx.font = 'bold 11px Inter, sans-serif';
+                ctx.fillText(`${wave.options[i].key}: ${wave.options[i].short}`, dest.x, sy + TILE_H - 13);
                 ctx.restore();
             }
         });

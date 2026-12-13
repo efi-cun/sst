@@ -132,9 +132,9 @@ const Modulo4Game = (() => {
             key: opt.key,
             short: opt.short,
             x: count === 1 ? WIDTH / 2 : margin + (span / (count - 1)) * i,
-            y: 318,
-            w: count === 2 ? 220 : 190,
-            h: 54,
+            y: 316,
+            w: count === 2 ? 250 : 210,
+            h: 60,
             color: ArcadeBase.COLORS[i % ArcadeBase.COLORS.length]
         }));
 
@@ -321,8 +321,8 @@ const Modulo4Game = (() => {
         ctx.fillText(wave.spot.icon, wave.spot.x, wave.spot.y - 2);
 
         ctx.fillStyle = '#FFD166';
-        ctx.font = 'bold 12px Inter, sans-serif';
-        ctx.fillText(wave.spot.label, wave.spot.x, wave.spot.y + 42);
+        ctx.font = 'bold 15px Inter, sans-serif';
+        ctx.fillText(wave.spot.label, wave.spot.x, wave.spot.y + 44);
         ctx.restore();
 
         // Magnifying Glass Reticle following cursor
@@ -356,14 +356,14 @@ const Modulo4Game = (() => {
             ctx.fill();
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 12px Orbitron, sans-serif';
+            ctx.font = 'bold 13px Orbitron, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(b.key, left + 22, b.y + 1);
 
             ctx.fillStyle = '#EAF2F8';
-            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.font = 'bold 15px Inter, sans-serif';
             ctx.textAlign = 'left';
-            ArcadeBase.drawWrappedText(ctx, b.short, left + 42, b.y - 4, b.w - 50, 14);
+            ArcadeBase.drawWrappedText(ctx, b.short, left + 44, b.y - 4, b.w - 52, 16);
             ctx.restore();
         }
 

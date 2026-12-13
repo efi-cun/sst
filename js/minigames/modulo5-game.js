@@ -150,9 +150,9 @@ const Modulo5Game = (() => {
             key: opt.key,
             short: opt.short,
             x: count === 1 ? WIDTH / 2 : margin + (span / (count - 1)) * i,
-            y: 318,
-            w: count === 4 ? 156 : 196,
-            h: 52,
+            y: 316,
+            w: count === 4 ? 170 : 216,
+            h: 58,
             color: ArcadeBase.COLORS[i % ArcadeBase.COLORS.length]
         }));
 
@@ -325,8 +325,8 @@ const Modulo5Game = (() => {
             ctx.fillText(wave.meteorIcon, mx, state.meteorY);
 
             ctx.fillStyle = '#FFD166';
-            ctx.font = 'bold 13px Inter, sans-serif';
-            ctx.fillText(wave.meteorLabel, mx, state.meteorY + 50);
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.fillText(wave.meteorLabel, mx, state.meteorY + 52);
             ctx.restore();
         }
 
@@ -362,14 +362,14 @@ const Modulo5Game = (() => {
             ctx.fill();
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 12px Orbitron, sans-serif';
+            ctx.font = 'bold 13px Orbitron, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(p.key, left + 20, p.y + 1);
 
             ctx.fillStyle = '#EAF2F8';
-            ctx.font = 'bold 12px Inter, sans-serif';
+            ctx.font = 'bold 14.5px Inter, sans-serif';
             ctx.textAlign = 'left';
-            ArcadeBase.drawWrappedText(ctx, p.short, left + 38, p.y - 4, p.w - 46, 14);
+            ArcadeBase.drawWrappedText(ctx, p.short, left + 39, p.y - 4, p.w - 46, 16);
             ctx.restore();
         }
 

@@ -154,7 +154,7 @@ const Modulo1Game = (() => {
 
         // Position floating target capsules cleanly inside arena
         const count = wave.options.length;
-        const marginX = count === 2 ? 190 : 98;
+        const marginX = count === 2 ? 190 : 102;
         const span = WIDTH - marginX * 2;
         state.capsules = wave.options.map((opt, i) => {
             const baseX = count === 1 ? WIDTH / 2 : marginX + (span / (count - 1)) * i;
@@ -164,10 +164,10 @@ const Modulo1Game = (() => {
                 short: opt.short,
                 baseX,
                 x: baseX,
-                y: 122 + (i % 2) * 44,
+                y: 120 + (i % 2) * 58,
                 phase: i * 1.4,
-                w: count === 2 ? 170 : 148,
-                h: 52,
+                w: count === 2 ? 210 : 172,
+                h: 62,
                 color: ORB_COLORS[i % ORB_COLORS.length],
                 alive: true
             };
@@ -608,20 +608,20 @@ const Modulo1Game = (() => {
             // Key badge circle
             ctx.fillStyle = cap.color;
             ctx.beginPath();
-            ctx.arc(left + 20, cap.y, 12, 0, Math.PI * 2);
+            ctx.arc(left + 21, cap.y, 13, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 13px Orbitron, sans-serif';
+            ctx.font = 'bold 14px Orbitron, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(cap.key, left + 20, cap.y + 1);
+            ctx.fillText(cap.key, left + 21, cap.y + 1);
 
             // Short label inside capsule
             ctx.fillStyle = '#EAF2F8';
-            ctx.font = '600 11px Inter, sans-serif';
+            ctx.font = 'bold 13.5px Inter, sans-serif';
             ctx.textAlign = 'left';
-            drawWrappedText(ctx, cap.short, left + 38, cap.y - 6, cap.w - 46, 13);
+            drawWrappedText(ctx, cap.short, left + 40, cap.y - 5, cap.w - 48, 16);
             ctx.restore();
         }
 

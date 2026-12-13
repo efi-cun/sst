@@ -128,8 +128,8 @@ const Modulo6Game = (() => {
             short: opt.short,
             x: count === 1 ? WIDTH / 2 : margin + (span / (count - 1)) * i,
             y: 306,
-            w: count === 2 ? 220 : 196,
-            h: 64,
+            w: count === 2 ? 250 : 216,
+            h: 68,
             color: ArcadeBase.COLORS[i % ArcadeBase.COLORS.length]
         }));
 
@@ -312,12 +312,12 @@ const Modulo6Game = (() => {
         ctx.fillStyle = 'rgba(22, 38, 56, 0.94)';
         ctx.strokeStyle = '#00F5D4';
         ctx.lineWidth = 2.5;
-        ArcadeBase.roundRect(ctx, WIDTH / 2 - 140, 148, 280, 56, 14);
+        ArcadeBase.roundRect(ctx, WIDTH / 2 - 165, 145, 330, 62, 14);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = '#FFFFFF';
-        ctx.font = 'bold 15px Inter, sans-serif';
+        ctx.font = 'bold 17px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(wave.ticket, WIDTH / 2, 176);
@@ -356,14 +356,14 @@ const Modulo6Game = (() => {
             ctx.fill();
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 12px Orbitron, sans-serif';
+            ctx.font = 'bold 13px Orbitron, sans-serif';
             ctx.textAlign = 'center';
             ctx.fillText(t.key, left + 22, t.y + 1);
 
             ctx.fillStyle = '#EAF2F8';
-            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.font = 'bold 15px Inter, sans-serif';
             ctx.textAlign = 'left';
-            ArcadeBase.drawWrappedText(ctx, t.short, left + 42, t.y - 4, t.w - 50, 14);
+            ArcadeBase.drawWrappedText(ctx, t.short, left + 43, t.y - 4, t.w - 52, 16);
             ctx.restore();
         }
 
