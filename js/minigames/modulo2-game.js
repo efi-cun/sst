@@ -1,63 +1,84 @@
 /* ========================================
-   Module 2 Mini-Game — "Ruta de Evacuación"
-   Top-down 2D Campus Evacuation Rescue Game
+   Module 2 Mini-Game — "Tangram de Emergencias"
+   Geometric Tangram Puzzle evaluating Evacuation & Brigade
    ======================================== */
 const Modulo2Game = (() => {
     const WAVES = [
         {
-            prompt: 'EMERGENCIA (Paso 1): Lleva al colaborador hacia la acción INICIAL correcta.',
+            prompt: 'PIEZA 1/5 (Cima del Escudo): ¿Cuál es el PRIMER paso ante una emergencia?',
+            slotName: 'Paso 1',
             options: [
-                { key: '1', label: 'Mantener la calma y evaluar el entorno', short: 'Mantener la calma' },
-                { key: '2', label: 'Correr gritando hacia el ascensor', short: 'Usar ascensor' },
-                { key: '3', label: 'Quedarse recogiendo todos los bolsos', short: 'Recoger bolsos' }
+                { key: 'A', label: 'Mantener la calma y evaluar el entorno', short: 'Mantener la calma' },
+                { key: 'B', label: 'Correr gritando hacia el ascensor', short: 'Usar ascensor' },
+                { key: 'C', label: 'Recoger todas las pertenencias primero', short: 'Recoger bolsos' }
             ],
             correctIndex: 0,
-            explanation: '¡Bien hecho! El paso 1 siempre es mantener la calma.'
+            explanation: '¡Pieza encajada! El primer paso ante toda emergencia es mantener la calma.'
         },
         {
-            prompt: 'EVACUACIÓN (Paso 2): ¿A quién debes seguir y obedecer durante la salida?',
+            prompt: 'PIEZA 2/5 (Ala Izquierda): ¿Qué debes hacer inmediatamente después de mantener la calma?',
+            slotName: 'Paso 2',
             options: [
-                { key: '1', label: 'Instrucciones de la Brigada de Emergencias', short: 'Seguir a la Brigada' },
-                { key: '2', label: 'Salir por cualquier ventana cercana', short: 'Saltar ventana' },
-                { key: '3', label: 'Volver al escritorio por el cargador', short: 'Volver al puesto' }
-            ],
-            correctIndex: 0,
-            explanation: '¡Correcto! Sigue siempre las instrucciones de la Brigada de Emergencias.'
-        },
-        {
-            prompt: 'EVACUACIÓN (Paso 3 y 4): ¿Hacia dónde debes dirigirte al evacuar la sede?',
-            options: [
-                { key: '1', label: 'Esconderse en el sótano hasta que pase', short: 'Ir al sótano' },
-                { key: '2', label: 'Ruta de evacuación señalizada hacia el Punto de Reunión', short: 'Ruta → Punto Reunión' },
-                { key: '3', label: 'Subir a la terraza del edificio', short: 'Subir a terraza' }
+                { key: 'A', label: 'Salir corriendo por cualquier pasillo', short: 'Improvisar ruta' },
+                { key: 'B', label: 'Seguir las instrucciones de la Brigada de Emergencias', short: 'Seguir a la Brigada' },
+                { key: 'C', label: 'Esperar sentado en el escritorio', short: 'Quedarse sentado' }
             ],
             correctIndex: 1,
-            explanation: '¡Excelente! Usa la ruta señalizada hasta llegar al Punto de Reunión.'
+            explanation: '¡Encaje perfecto! Sigue siempre las indicaciones de la Brigada de Emergencias.'
         },
         {
-            prompt: 'BRIGADA: ¿Qué es la Brigada de Emergencias de la CUN?',
+            prompt: 'PIEZA 3/5 (Ala Derecha): ¿Qué ruta debes usar para salir hacia el Punto de Reunión?',
+            slotName: 'Paso 3',
             options: [
-                { key: '1', label: 'Empresa externa de vigilancia privada', short: 'Vigilancia externa' },
-                { key: '2', label: 'Trabajadores organizados y capacitados para prevenir y reaccionar', short: 'Colaboradores capacitados' },
-                { key: '3', label: 'Comité recreativo y deportivo', short: 'Comité deportivo' }
+                { key: 'A', label: 'Ir al sótano o parqueadero cerrado', short: 'Ir al sótano' },
+                { key: 'B', label: 'Tomar la ruta de evacuación señalizada hacia el Punto de Reunión', short: 'Ruta señalizada' },
+                { key: 'C', label: 'Subir a la terraza del edificio', short: 'Subir a terraza' }
             ],
             correctIndex: 1,
-            explanation: '¡Exacto! Son colaboradores organizados y capacitados para prevenir y reaccionar.'
+            explanation: '¡Escudo reforzado! Dirígete por la ruta señalizada hasta el Punto de Reunión.'
         },
         {
-            prompt: 'PASO FINAL Y PLANES: ¿Todas las sedes de la CUN tienen el mismo plan de emergencias?',
+            prompt: 'PIEZA 4/5 (Base Izquierda): ¿Qué es la Brigada de Emergencias de la CUN?',
+            slotName: 'Brigada',
             options: [
-                { key: 'V', label: 'VERDADERO — El mismo plan sirve para todas', short: 'Mismo plan' },
-                { key: 'F', label: 'FALSO — Cada sede tiene su propio plan y se espera autorización para regresar', short: 'Plan por sede' }
+                { key: 'A', label: 'Un grupo externo de vigilancia privada', short: 'Vigilancia externa' },
+                { key: 'B', label: 'Trabajadores organizados y capacitados para prevenir y reaccionar', short: 'Colaboradores capacitados' },
+                { key: 'C', label: 'Un comité deportivo y recreativo', short: 'Comité deportivo' }
             ],
             correctIndex: 1,
-            explanation: '¡Rescate completo! Cada sede tiene su propio plan y solo se regresa con orden de la brigada.'
+            explanation: '¡Correcto! La Brigada está formada por colaboradores capacitados para prevenir y actuar.'
+        },
+        {
+            prompt: 'PIEZA 5/5 (Base Derecha): ¿Todas las sedes de la CUN tienen el mismo plan de emergencias?',
+            slotName: 'Plan Sede',
+            options: [
+                { key: 'V', label: 'VERDADERO — Todas usan exactamente el mismo plan', short: 'Mismo plan' },
+                { key: 'F', label: 'FALSO — Cada sede tiene su propio plan y se espera autorización para volver', short: 'Plan por sede' }
+            ],
+            correctIndex: 1,
+            explanation: '¡Tangram completo! Cada sede tiene su propio plan y solo regresas cuando la brigada autorice.'
         }
+    ];
+
+    // 5 interlocking polygons forming an Emergency Shield Tangram on the left half
+    const SLOTS = [
+        { points: [[185, 62], [268, 134], [102, 134]], cx: 185, cy: 110, color: '#F18F01' },
+        { points: [[102, 134], [185, 134], [185, 224], [116, 224]], cx: 147, cy: 179, color: '#2E86AB' },
+        { points: [[185, 134], [268, 134], [254, 224], [185, 224]], cx: 223, cy: 179, color: '#9B59B6' },
+        { points: [[116, 224], [185, 224], [185, 312]], cx: 162, cy: 254, color: '#16A085' },
+        { points: [[185, 224], [254, 224], [185, 312]], cx: 208, cy: 254, color: '#2ECC71' }
+    ];
+
+    // Distinct tangram polygon shapes shown inside the right-hand tray
+    const TRAY_SHAPES = [
+        [[-58, -22], [58, -22], [44, 24], [-44, 24]],
+        [[-58, 22], [0, -24], [58, 22]],
+        [[-54, -22], [42, -22], [58, 22], [-38, 22]]
     ];
 
     const WIDTH = 760;
     const HEIGHT = 370;
-    const WAVE_TIME = 25;
+    const WAVE_TIME = 28;
 
     let canvas = null;
     let ctx = null;
@@ -76,7 +97,7 @@ const Modulo2Game = (() => {
             height: HEIGHT,
             totalWaves: WAVES.length,
             timePerWave: WAVE_TIME,
-            hintHtml: '🚨 Mueve al brigadista con <strong>Flechas / WASD</strong> o <strong>clic/toque</strong> en la puerta segura (evita las llamas 🔥).'
+            hintHtml: '🧩 <strong>Arrastra la pieza Tangram</strong> correcta hacia el espacio iluminado del escudo (o haz <strong>clic / teclas 1·2·3</strong> para encajarla).'
         });
         ctx = canvas.getContext('2d');
 
@@ -89,13 +110,11 @@ const Modulo2Game = (() => {
             timeLeft: WAVE_TIME,
             locked: false,
             finished: false,
-            player: { x: 80, y: HEIGHT / 2, tx: 80, ty: HEIGHT / 2 },
-            keys: {},
-            doors: [],
-            hazards: [
-                { x: 310, y: 120, baseY: 120, amp: 55, speed: 2.1, phase: 0 },
-                { x: 470, y: 240, baseY: 240, amp: 65, speed: 2.4, phase: 2 }
-            ],
+            solvedSlots: [],
+            trayPieces: [],
+            dragging: null,
+            dragMoved: false,
+            stars: ArcadeBase.createStars(34, WIDTH, HEIGHT),
             particles: []
         };
 
@@ -114,25 +133,28 @@ const Modulo2Game = (() => {
         state.waveIndex = idx;
         state.timeLeft = WAVE_TIME;
         state.locked = false;
-        state.player = { x: 86, y: HEIGHT / 2, tx: 86, ty: HEIGHT / 2 };
+        state.dragging = null;
 
         ArcadeBase.updateMissionHeader(idx + 1, WAVES.length, wave.prompt, state.timeLeft);
 
         const count = wave.options.length;
-        const startY = count === 2 ? 120 : 80;
-        const gapY = count === 2 ? 130 : 105;
-        state.doors = wave.options.map((opt, i) => ({
+        const startY = count === 2 ? 128 : 92;
+        const gapY = count === 2 ? 116 : 96;
+        state.trayPieces = wave.options.map((opt, i) => ({
             index: i,
             key: opt.key,
             short: opt.short,
-            x: 640,
+            homeX: 550,
+            homeY: startY + i * gapY,
+            x: 550,
             y: startY + i * gapY,
-            w: 176,
-            h: 56,
+            w: 224,
+            h: 64,
+            shape: TRAY_SHAPES[i % TRAY_SHAPES.length],
             color: ArcadeBase.COLORS[i % ArcadeBase.COLORS.length]
         }));
 
-        ArcadeBase.renderOptionButtons(wave.options, pickDoor);
+        ArcadeBase.renderOptionButtons(wave.options, pickPiece);
         notifyHud();
 
         clearInterval(timerId);
@@ -144,34 +166,45 @@ const Modulo2Game = (() => {
         }, 1000);
     }
 
-    function pickDoor(idx) {
+    function pickPiece(idx) {
         if (!state || state.locked || state.finished) return;
-        const door = state.doors[idx];
-        if (!door) return;
-        state.player.x = door.x - door.w / 2 - 14;
-        state.player.y = door.y;
+        const piece = state.trayPieces[idx];
+        if (!piece) return;
+        const slot = SLOTS[state.waveIndex];
+        piece.x = slot.cx;
+        piece.y = slot.cy;
         resolveChoice(idx);
     }
 
     function resolveChoice(idx) {
         if (!state || state.locked || state.finished) return;
         state.locked = true;
+        state.dragging = null;
         clearInterval(timerId);
 
         const wave = WAVES[state.waveIndex];
+        const slot = SLOTS[state.waveIndex];
         const isCorrect = idx === wave.correctIndex;
-        const door = state.doors[idx];
 
         ArcadeBase.markOptionButtons(idx, wave.correctIndex);
-        ArcadeBase.spawnParticles(state.particles, door.x - 40, door.y, isCorrect ? '#2ECC71' : '#E74C3C', 24);
 
         if (isCorrect) {
             state.score += 1;
             state.combo += 1;
             state.maxCombo = Math.max(state.maxCombo, state.combo);
+            state.solvedSlots.push({ slotIndex: state.waveIndex, correct: true });
+            ArcadeBase.spawnParticles(state.particles, slot.cx, slot.cy, '#2ECC71', 28);
         } else {
             state.combo = 0;
             state.lives = Math.max(0, state.lives - 1);
+            state.solvedSlots.push({ slotIndex: state.waveIndex, correct: false });
+            // Return dragged piece smoothly to tray
+            const p = state.trayPieces[idx];
+            if (p) {
+                p.x = p.homeX;
+                p.y = p.homeY;
+            }
+            ArcadeBase.spawnParticles(state.particles, slot.cx, slot.cy, '#E74C3C', 22);
         }
 
         ArcadeBase.notifyResultFeedback(isCorrect, state.combo);
@@ -187,9 +220,11 @@ const Modulo2Game = (() => {
     function handleTimeout() {
         if (!state || state.locked || state.finished) return;
         state.locked = true;
+        state.dragging = null;
         clearInterval(timerId);
         state.combo = 0;
         state.lives = Math.max(0, state.lives - 1);
+        state.solvedSlots.push({ slotIndex: state.waveIndex, correct: false });
 
         const wave = WAVES[state.waveIndex];
         ArcadeBase.markOptionButtons(null, wave.correctIndex);
@@ -235,188 +270,214 @@ const Modulo2Game = (() => {
         if (callbacks.onFinish) callbacks.onFinish(results);
     }
 
-    function onCanvasClick(e) {
+    // ============ POINTER DRAG / CLICK ============
+    function onPointerDown(e) {
         if (!state || state.locked || state.finished) return;
         const pos = ArcadeBase.getCanvasPos(canvas, e.clientX, e.clientY, WIDTH, HEIGHT);
-        for (const door of state.doors) {
+        for (const piece of state.trayPieces) {
             if (
-                pos.x >= door.x - door.w / 2 &&
-                pos.x <= door.x + door.w / 2 &&
-                pos.y >= door.y - door.h / 2 &&
-                pos.y <= door.y + door.h / 2
+                pos.x >= piece.x - piece.w / 2 &&
+                pos.x <= piece.x + piece.w / 2 &&
+                pos.y >= piece.y - piece.h / 2 &&
+                pos.y <= piece.y + piece.h / 2
             ) {
-                state.player.tx = door.x - door.w / 2;
-                state.player.ty = door.y;
+                state.dragging = piece;
+                state.dragMoved = false;
+                if (typeof GameEngine !== 'undefined') GameEngine.SoundFX.click();
                 return;
             }
         }
-        state.player.tx = Math.max(32, Math.min(WIDTH - 32, pos.x));
-        state.player.ty = Math.max(36, Math.min(HEIGHT - 36, pos.y));
     }
 
-    function onKeyDown(e) {
-        if (!state || state.finished) return;
-        state.keys[e.key] = true;
-        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
-            if (document.getElementById('view-quiz')?.classList.contains('active')) {
-                e.preventDefault();
-            }
+    function onPointerMove(e) {
+        if (!state || !state.dragging || state.locked) return;
+        const pos = ArcadeBase.getCanvasPos(canvas, e.clientX, e.clientY, WIDTH, HEIGHT);
+        if (Math.hypot(pos.x - state.dragging.homeX, pos.y - state.dragging.homeY) > 10) {
+            state.dragMoved = true;
+        }
+        state.dragging.x = Math.max(60, Math.min(WIDTH - 60, pos.x));
+        state.dragging.y = Math.max(40, Math.min(HEIGHT - 40, pos.y));
+    }
+
+    function onPointerUp() {
+        if (!state || !state.dragging || state.locked) return;
+        const piece = state.dragging;
+        const slot = SLOTS[state.waveIndex];
+        state.dragging = null;
+
+        // Snap if dragged onto the Tangram board OR simply clicked without dragging
+        const distToBoard = Math.hypot(piece.x - slot.cx, piece.y - slot.cy);
+        if (!state.dragMoved || distToBoard < 155 || piece.x < 340) {
+            piece.x = slot.cx;
+            piece.y = slot.cy;
+            resolveChoice(piece.index);
+        } else {
+            piece.x = piece.homeX;
+            piece.y = piece.homeY;
         }
     }
 
-    function onKeyUp(e) {
-        if (!state) return;
-        state.keys[e.key] = false;
+    function onKeyDown(e) {
+        if (!state || state.locked || state.finished) return;
+        if (!document.getElementById('view-quiz')?.classList.contains('active')) return;
+        const num = parseInt(e.key, 10);
+        if (num >= 1 && num <= state.trayPieces.length) {
+            pickPiece(num - 1);
+        }
     }
 
     function bindEvents() {
-        canvas.addEventListener('click', onCanvasClick);
+        canvas.addEventListener('pointerdown', onPointerDown);
+        canvas.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
         if (!keyBound) {
             window.addEventListener('keydown', onKeyDown);
-            window.addEventListener('keyup', onKeyUp);
             keyBound = true;
         }
     }
 
+    // ============ RENDER ============
     function loop(ts) {
         if (!state || state.finished || !ctx) return;
         const dt = Math.min((ts - lastTs) / 16.67, 2.5);
         lastTs = ts;
-        update(dt, ts / 1000);
         draw(dt, ts / 1000);
         rafId = requestAnimationFrame(loop);
     }
 
-    function update(dt, timeSec) {
-        if (!state.locked) {
-            const speed = 5.2 * dt;
-            let movedByKey = false;
-            if (state.keys.ArrowUp || state.keys.w || state.keys.W) { state.player.y -= speed; movedByKey = true; }
-            if (state.keys.ArrowDown || state.keys.s || state.keys.S) { state.player.y += speed; movedByKey = true; }
-            if (state.keys.ArrowLeft || state.keys.a || state.keys.A) { state.player.x -= speed; movedByKey = true; }
-            if (state.keys.ArrowRight || state.keys.d || state.keys.D) { state.player.x += speed; movedByKey = true; }
-
-            if (movedByKey) {
-                state.player.tx = state.player.x;
-                state.player.ty = state.player.y;
-            } else {
-                const dx = state.player.tx - state.player.x;
-                const dy = state.player.ty - state.player.y;
-                const dist = Math.hypot(dx, dy);
-                if (dist > 3) {
-                    state.player.x += (dx / dist) * Math.min(dist, 6.2 * dt);
-                    state.player.y += (dy / dist) * Math.min(dist, 6.2 * dt);
-                }
-            }
-
-            state.player.x = Math.max(30, Math.min(WIDTH - 30, state.player.x));
-            state.player.y = Math.max(36, Math.min(HEIGHT - 36, state.player.y));
-
-            // Check door arrival
-            for (const door of state.doors) {
-                if (
-                    state.player.x >= door.x - door.w / 2 - 14 &&
-                    state.player.x <= door.x + door.w / 2 &&
-                    Math.abs(state.player.y - door.y) <= door.h / 2 + 8
-                ) {
-                    resolveChoice(door.index);
-                    break;
-                }
-            }
-
-            // Hazard bump knocks player back toward start
-            for (const h of state.hazards) {
-                h.y = h.baseY + Math.sin(timeSec * h.speed + h.phase) * h.amp;
-                if (Math.hypot(state.player.x - h.x, state.player.y - h.y) < 30) {
-                    ArcadeBase.spawnParticles(state.particles, state.player.x, state.player.y, '#F18F01', 12);
-                    if (typeof GameEngine !== 'undefined') GameEngine.SoundFX.wrong();
-                    state.player.x = 86;
-                    state.player.y = HEIGHT / 2;
-                    state.player.tx = 86;
-                    state.player.ty = HEIGHT / 2;
-                }
-            }
+    function drawPolygon(points, fill, stroke, lineW = 2.5, dashed = false) {
+        ctx.save();
+        if (dashed) ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        points.forEach(([x, y], idx) => {
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        if (fill) {
+            ctx.fillStyle = fill;
+            ctx.fill();
         }
+        if (stroke) {
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = lineW;
+            ctx.stroke();
+        }
+        ctx.restore();
     }
 
     function draw(dt, timeSec) {
-        ArcadeBase.drawBackground(ctx, null, WIDTH, HEIGHT, dt, '#121f2b', '#1b2e3d', 'rgba(46, 204, 113, 0.12)');
+        ArcadeBase.drawBackground(ctx, state.stars, WIDTH, HEIGHT, dt, '#0f172a', '#1e293b', 'rgba(0, 245, 212, 0.08)');
 
-        // Evacuation floor corridor stripes
-        ctx.fillStyle = 'rgba(46, 204, 113, 0.08)';
-        ctx.fillRect(36, 40, WIDTH - 72, HEIGHT - 80);
-        ctx.strokeStyle = 'rgba(46, 204, 113, 0.35)';
-        ctx.lineWidth = 3;
-        ArcadeBase.roundRect(ctx, 36, 40, WIDTH - 72, HEIGHT - 80, 14);
+        // Left Board Panel (Tangram Silhouette)
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+        ctx.strokeStyle = 'rgba(93, 173, 226, 0.35)';
+        ctx.lineWidth = 2;
+        ArcadeBase.roundRect(ctx, 24, 24, 324, 322, 16);
+        ctx.fill();
         ctx.stroke();
 
-        // Exit arrows on floor
-        ctx.fillStyle = 'rgba(46, 204, 113, 0.25)';
-        ctx.font = 'bold 26px sans-serif';
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = 'bold 11px Orbitron, sans-serif';
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        for (let x = 180; x <= 460; x += 140) {
-            ctx.fillText('➔', x, HEIGHT / 2);
-        }
+        ctx.fillText('TABLERO TANGRAM · ESCUDO SST', 186, 44);
+        ctx.restore();
 
-        // Moving fire hazards
-        for (const h of state.hazards) {
+        // Draw 5 Tangram Slots on Left Board
+        SLOTS.forEach((slot, idx) => {
+            const solved = state.solvedSlots.find(s => s.slotIndex === idx);
+            const isActive = idx === state.waveIndex && !state.locked;
+
+            if (solved) {
+                drawPolygon(
+                    slot.points,
+                    solved.correct ? slot.color : 'rgba(231, 76, 60, 0.45)',
+                    '#FFFFFF',
+                    2.5
+                );
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 13px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(solved.correct ? '✓' : '✕', slot.cx, slot.cy);
+            } else if (isActive) {
+                const alpha = 0.22 + Math.sin(timeSec * 5) * 0.12;
+                ctx.save();
+                ctx.shadowColor = '#00F5D4';
+                ctx.shadowBlur = 16;
+                drawPolygon(slot.points, `rgba(0, 245, 212, ${alpha})`, '#00F5D4', 3, true);
+                ctx.restore();
+
+                ctx.fillStyle = '#00F5D4';
+                ctx.font = 'bold 11px Orbitron, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(WAVES[idx].slotName.toUpperCase(), slot.cx, slot.cy);
+            } else {
+                drawPolygon(slot.points, 'rgba(255, 255, 255, 0.04)', 'rgba(148, 163, 184, 0.35)', 1.5, true);
+                ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+                ctx.font = '600 11px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(`${idx + 1}`, slot.cx, slot.cy);
+            }
+        });
+
+        // Right Tray Header
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+        ctx.strokeStyle = 'rgba(241, 143, 1, 0.35)';
+        ctx.lineWidth = 2;
+        ArcadeBase.roundRect(ctx, 372, 24, 364, 322, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFD166';
+        ctx.font = 'bold 11px Orbitron, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('PIEZAS DISPONIBLES (ARRASTRA O TOCA)', 554, 44);
+        ctx.restore();
+
+        // Draw Tray Tangram Pieces (dragged piece last so it floats on top)
+        const orderedPieces = [...state.trayPieces].sort((a, b) =>
+            a === state.dragging ? 1 : b === state.dragging ? -1 : 0
+        );
+
+        for (const p of orderedPieces) {
+            const isDragged = p === state.dragging;
+            const left = p.x - p.w / 2;
+            const top = p.y - p.h / 2;
+
             ctx.save();
-            ctx.beginPath();
-            ctx.arc(h.x, h.y, 24, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(231, 76, 60, 0.28)';
-            ctx.fill();
-            ctx.strokeStyle = '#E74C3C';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-            ctx.font = '26px sans-serif';
-            ctx.fillText('🔥', h.x, h.y + 2);
-            ctx.restore();
-        }
-
-        // Doors / checkpoints on right
-        for (const door of state.doors) {
-            const left = door.x - door.w / 2;
-            const top = door.y - door.h / 2;
-            ctx.save();
-            ctx.fillStyle = 'rgba(18, 32, 48, 0.92)';
-            ctx.strokeStyle = door.color;
-            ctx.lineWidth = 2.5;
-            ArcadeBase.roundRect(ctx, left, top, door.w, door.h, 12);
+            if (isDragged) {
+                ctx.shadowColor = '#00F5D4';
+                ctx.shadowBlur = 18;
+            }
+            // Geometric Tangram card frame
+            ctx.fillStyle = 'rgba(18, 32, 48, 0.96)';
+            ctx.strokeStyle = isDragged ? '#00F5D4' : p.color;
+            ctx.lineWidth = isDragged ? 3 : 2.5;
+            ArcadeBase.roundRect(ctx, left, top, p.w, p.h, 12);
             ctx.fill();
             ctx.stroke();
 
-            ctx.fillStyle = door.color;
-            ctx.beginPath();
-            ctx.arc(left + 20, door.y, 12, 0, Math.PI * 2);
-            ctx.fill();
+            // Tangram geometric mini-polygon emblem inside the left side of piece
+            const polyPts = p.shape.map(([px, py]) => [left + 32 + px * 0.34, p.y + py * 0.55]);
+            drawPolygon(polyPts, p.color, '#FFFFFF', 1.5);
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 12px Orbitron, sans-serif';
+            ctx.font = 'bold 11px Orbitron, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(door.key, left + 20, door.y + 1);
+            ctx.textBaseline = 'middle';
+            ctx.fillText(p.key, left + 32, p.y + 1);
 
-            ctx.fillStyle = '#ECF0F1';
-            ctx.font = '600 12px Inter, sans-serif';
+            ctx.fillStyle = '#EAF2F8';
+            ctx.font = '600 13px Inter, sans-serif';
             ctx.textAlign = 'left';
-            ArcadeBase.drawWrappedText(ctx, door.short, left + 40, door.y - 5, door.w - 48, 14);
+            ArcadeBase.drawWrappedText(ctx, p.short, left + 62, p.y - 4, p.w - 72, 15);
             ctx.restore();
         }
-
-        // Player character
-        ctx.save();
-        const bob = Math.sin(timeSec * 8) * 2;
-        ctx.beginPath();
-        ctx.arc(state.player.x, state.player.y + bob, 20, 0, Math.PI * 2);
-        ctx.fillStyle = '#2ECC71';
-        ctx.fill();
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-        ctx.font = '22px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('🏃', state.player.x, state.player.y + bob + 1);
-        ctx.restore();
 
         ArcadeBase.updateAndDrawParticles(ctx, state.particles, dt);
     }
@@ -428,10 +489,13 @@ const Modulo2Game = (() => {
         timerId = null;
         if (keyBound) {
             window.removeEventListener('keydown', onKeyDown);
-            window.removeEventListener('keyup', onKeyUp);
             keyBound = false;
         }
-        if (canvas) canvas.removeEventListener('click', onCanvasClick);
+        window.removeEventListener('pointerup', onPointerUp);
+        if (canvas) {
+            canvas.removeEventListener('pointerdown', onPointerDown);
+            canvas.removeEventListener('pointermove', onPointerMove);
+        }
         canvas = null;
         ctx = null;
     }
