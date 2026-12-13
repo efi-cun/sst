@@ -57,7 +57,10 @@ const App = (() => {
         document.getElementById('btn-next-section').addEventListener('click', () => navigateSection(1));
 
         // Quiz
-        document.getElementById('btn-back-module').addEventListener('click', () => showModule(currentModule));
+        document.getElementById('btn-back-module').addEventListener('click', () => {
+            if (typeof Modulo1Game !== 'undefined') Modulo1Game.destroy();
+            showModule(currentModule);
+        });
         document.getElementById('btn-next-question').addEventListener('click', handleNextQuestion);
         document.getElementById('btn-retry-quiz').addEventListener('click', () => startQuiz(currentModule));
         document.getElementById('btn-go-dashboard').addEventListener('click', showDashboard);
@@ -101,6 +104,7 @@ const App = (() => {
     }
 
     function showDashboard() {
+        if (typeof Modulo1Game !== 'undefined') Modulo1Game.destroy();
         let user = AuthManager.getCurrentUser();
         if (!user) {
             AuthManager.ensureGuestSession();
@@ -352,6 +356,56 @@ const App = (() => {
     // ============ QUIZ (BOSS BATTLE) ============
     async function startQuiz(moduleNum) {
         currentModule = moduleNum;
+        if (typeof Modulo1Game !== 'undefined') Modulo1Game.destroy();
+
+        const arcadeStage = document.getElementById('arcade-game-stage');
+        const questionBox = document.getElementById('quiz-question-box');
+        const feedbackBox = document.getElementById('quiz-feedback');
+        const world = GameEngine.WORLDS[moduleNum];
+        const state = GameEngine.getState();
+
+        document.getElementById('battle-player-avatar').textContent = state.avatar;
+        document.getElementById('battle-player-name').textContent = state.playerName;
+        document.getElementById('battle-boss-name').textContent = world ? world.bossName : 'Jefe del Nivel';
+        document.getElementById('battle-boss-icon').textContent = world ? world.bossIcon : '👾';
+
+        // Module 1: playable Canvas arcade game instead of static quiz
+        if (moduleNum === 1 && typeof Modulo1Game !== 'undefined') {
+            questionBox.classList.add('hidden');
+            feedbackBox.classList.add('hidden');
+            arcadeStage.classList.remove('hidden');
+
+            showView('quiz');
+            document.getElementById('quiz-title').textContent = `🚀 Misión Arcade — ${world ? world.bossName : 'Jefe'}`;
+            document.getElementById('quiz-subtitle').textContent = `Mundo 01 — ${modules[1].titulo}`;
+
+            Modulo1Game.start(arcadeStage, {
+                onWaveUpdate: (hud) => {
+                    battleState = {
+                        lives: hud.lives,
+                        maxLives: 3,
+                        combo: hud.combo,
+                        maxCombo: hud.maxCombo,
+                        bossHp: hud.bossHp,
+                        bossMaxHp: hud.bossMaxHp
+                    };
+                    document.getElementById('quiz-counter').textContent = `${hud.current}/${hud.total}`;
+                    document.getElementById('quiz-progress-fill').style.width = `${Math.round((hud.current / hud.total) * 100)}%`;
+                    updateBattleHUD();
+                },
+                onFinish: (results) => {
+                    arcadeStage.classList.add('hidden');
+                    showQuizResult(results);
+                }
+            });
+            return;
+        }
+
+        // Modules 2-6: standard Boss Battle quiz
+        arcadeStage.classList.add('hidden');
+        arcadeStage.innerHTML = '';
+        questionBox.classList.remove('hidden');
+
         const questions = await ActivitiesEngine.startActivities(moduleNum);
 
         if (!questions) {
@@ -359,8 +413,6 @@ const App = (() => {
             return;
         }
 
-        const world = GameEngine.WORLDS[moduleNum];
-        const state = GameEngine.getState();
         battleState = {
             lives: 3,
             maxLives: 3,
@@ -370,10 +422,6 @@ const App = (() => {
             bossMaxHp: questions.length
         };
 
-        document.getElementById('battle-player-avatar').textContent = state.avatar;
-        document.getElementById('battle-player-name').textContent = state.playerName;
-        document.getElementById('battle-boss-name').textContent = world ? world.bossName : 'Jefe del Nivel';
-        document.getElementById('battle-boss-icon').textContent = world ? world.bossIcon : '👾';
         updateBattleHUD();
 
         ActivitiesEngine.setOnCompleteCallback((isCorrect, explanation) => {
@@ -462,8 +510,9 @@ const App = (() => {
         }
     }
 
-    function showQuizResult() {
-        const results = ActivitiesEngine.getResults();
+    function showQuizResult(customResults = null) {
+        const results = customResults || ActivitiesEngine.getResults();
+        const maxCombo = typeof results.maxCombo === 'number' ? results.maxCombo : battleState.maxCombo;
         showView('quiz-result');
 
         const icon = document.getElementById('result-icon');
@@ -489,7 +538,7 @@ const App = (() => {
         const outcome = GameEngine.recordBattleOutcome(
             currentModule,
             results.percent,
-            battleState.maxCombo,
+            maxCombo,
             allPassed
         );
 
