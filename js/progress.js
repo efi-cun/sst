@@ -83,18 +83,13 @@ const ProgressManager = (() => {
 
     function getModuleStatus(userId, moduleNum) {
         const progress = getUserProgress(userId);
-        if (!progress) return 'locked';
         const key = `modulo${moduleNum}`;
-        if (progress.modulos[key].completado) return 'completed';
-        if (moduleNum === 1 || progress.modulos[`modulo${moduleNum - 1}`].completado) return 'available';
-        return 'locked';
+        if (progress && progress.modulos[key] && progress.modulos[key].completado) return 'completed';
+        return 'available';
     }
 
     function isModuleUnlocked(userId, moduleNum) {
-        if (moduleNum === 1) return true;
-        const progress = getUserProgress(userId);
-        if (!progress) return false;
-        return progress.modulos[`modulo${moduleNum - 1}`].completado;
+        return moduleNum >= 1 && moduleNum <= 6;
     }
 
     function isCourseComplete(userId) {

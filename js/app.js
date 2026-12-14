@@ -564,7 +564,7 @@ const App = (() => {
         if (results.passed) {
             icon.textContent = '🏆';
             title.textContent = '¡Jefe Derrotado!';
-            message.textContent = '¡Victoria! Has conquistado este mundo y desbloqueado el siguiente desafío.';
+            message.textContent = '¡Victoria! Has conquistado este mundo satisfactoriamente.';
             scoreCircle.classList.remove('fail');
             dashBtn.classList.remove('hidden');
             launchConfetti();
