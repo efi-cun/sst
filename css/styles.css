@@ -1039,9 +1039,11 @@ img { max-width: 100%; height: auto; }
     width: 0%;
 }
 
-/* Certificate Section */
-.certificate-section {
-    padding: 0 1rem 2rem;
+/* Certificate Section (hidden) */
+.certificate-section,
+#certificate-section,
+#view-certificate {
+    display: none !important;
 }
 
 .certificate-card {

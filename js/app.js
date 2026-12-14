@@ -79,10 +79,10 @@ const App = (() => {
         document.getElementById('btn-retry-quiz').addEventListener('click', () => startQuiz(currentModule));
         document.getElementById('btn-go-dashboard').addEventListener('click', showDashboard);
 
-        // Certificate
-        document.getElementById('btn-certificate').addEventListener('click', showCertificate);
-        document.getElementById('btn-back-from-cert').addEventListener('click', showDashboard);
-        document.getElementById('btn-download-cert').addEventListener('click', downloadCertificate);
+        // Certificate disabled
+        document.getElementById('btn-certificate')?.addEventListener('click', showCertificate);
+        document.getElementById('btn-back-from-cert')?.addEventListener('click', showDashboard);
+        document.getElementById('btn-download-cert')?.addEventListener('click', downloadCertificate);
 
         // Enter key on inputs
         document.getElementById('login-password').addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
