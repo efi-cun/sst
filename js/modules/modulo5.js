@@ -10,7 +10,91 @@ const Modulo5 = {
         {
             id: 'clasificacion',
             titulo: '7 Tipos de Peligros',
-            contenido: () => `
+            contenido: () => {
+                const peligros = [
+                    {
+                        icono: '🦠',
+                        titulo: 'Biológico',
+                        resumen: 'Virus, bacterias',
+                        categoria: 'Biológico',
+                        ejemplo: 'Virus, bacterias',
+                        consecuencia: 'Enfermedades respiratorias o tópicas'
+                    },
+                    {
+                        icono: '🔊',
+                        titulo: 'Físico',
+                        resumen: 'Ruido, temperatura',
+                        categoria: 'Físico',
+                        ejemplo: 'Ruido de maquinaria',
+                        consecuencia: 'Hipoacusia'
+                    },
+                    {
+                        icono: '🧪',
+                        titulo: 'Químico',
+                        resumen: 'Vapores, polvos',
+                        categoria: 'Químico',
+                        ejemplo: 'Inhalación de vapores tóxicos',
+                        consecuencia: 'Intoxicación o quemaduras'
+                    },
+                    {
+                        icono: '🧠',
+                        titulo: 'Psicosocial',
+                        resumen: 'Carga mental',
+                        categoria: 'Psicosocial',
+                        ejemplo: 'Carga mental / Jornada Laboral',
+                        consecuencia: 'Estrés / Ansiedad'
+                    },
+                    {
+                        icono: '💪',
+                        titulo: 'Biomecánico',
+                        resumen: 'Posturas, cargas',
+                        categoria: 'Biomecánico',
+                        ejemplo: 'Levantamiento de cargas desproporcionadas',
+                        consecuencia: 'Lumbalgia o hernias'
+                    },
+                    {
+                        icono: '⚡',
+                        titulo: 'Seguridad',
+                        resumen: 'Eléctrico, mecánico',
+                        categoria: 'Condiciones de seguridad',
+                        ejemplo: 'Cables eléctricos expuestos',
+                        consecuencia: 'Electrocución'
+                    },
+                    {
+                        icono: '🌊',
+                        titulo: 'Natural',
+                        resumen: 'Sismos, inundaciones',
+                        categoria: 'Fenómenos naturales',
+                        ejemplo: 'Sismos / Inundaciones / Deslizamientos',
+                        consecuencia: 'Atrapamiento / Ahogamiento / Sepultamiento'
+                    }
+                ];
+
+                const cardsHtml = peligros.map(p => `
+                    <div class="flip-card stat-flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="icon-stat-icon">${p.icono}</div>
+                                <div class="icon-stat-value">${p.titulo}</div>
+                                <div class="icon-stat-label">${p.resumen}</div>
+                                <span class="flip-hint">Toca para ver respaldo</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <h4>${p.icono} ${p.categoria}</h4>
+                                <div class="stat-back-item">
+                                    <span class="stat-back-label">Ejemplo de Peligro</span>
+                                    <span class="stat-back-value">${p.ejemplo}</span>
+                                </div>
+                                <div class="stat-back-item">
+                                    <span class="stat-back-label">Posible Consecuencia</span>
+                                    <span class="stat-back-value">${p.consecuencia}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                return `
                 <div class="section-title">🔬 Clasificación de Peligros</div>
                 <p class="section-subtitle">Conoce los 7 tipos de peligros que puedes encontrar en tu entorno laboral</p>
 
@@ -78,93 +162,11 @@ const Modulo5 = {
                     </svg>
                 </div>
 
-                <div class="icon-stats">
-                    <div class="icon-stat" style="animation-delay:0.1s">
-                        <div class="icon-stat-icon">🦠</div>
-                        <div class="icon-stat-value">Biológico</div>
-                        <div class="icon-stat-label">Virus, bacterias</div>
-                    </div>
-                    <div class="icon-stat" style="animation-delay:0.15s">
-                        <div class="icon-stat-icon">🔊</div>
-                        <div class="icon-stat-value">Físico</div>
-                        <div class="icon-stat-label">Ruido, temperatura</div>
-                    </div>
-                    <div class="icon-stat" style="animation-delay:0.2s">
-                        <div class="icon-stat-icon">🧪</div>
-                        <div class="icon-stat-value">Químico</div>
-                        <div class="icon-stat-label">Vapores, polvos</div>
-                    </div>
-                    <div class="icon-stat" style="animation-delay:0.25s">
-                        <div class="icon-stat-icon">🧠</div>
-                        <div class="icon-stat-value">Psicosocial</div>
-                        <div class="icon-stat-label">Carga mental</div>
-                    </div>
-                    <div class="icon-stat" style="animation-delay:0.3s">
-                        <div class="icon-stat-icon">💪</div>
-                        <div class="icon-stat-value">Biomecánico</div>
-                        <div class="icon-stat-label">Posturas, cargas</div>
-                    </div>
-                    <div class="icon-stat" style="animation-delay:0.35s">
-                        <div class="icon-stat-icon">⚡</div>
-                        <div class="icon-stat-value">Seguridad</div>
-                        <div class="icon-stat-label">Eléctrico, mecánico</div>
-                    </div>
-                    <div class="icon-stat" style="animation-delay:0.4s">
-                        <div class="icon-stat-icon">🌊</div>
-                        <div class="icon-stat-value">Natural</div>
-                        <div class="icon-stat-label">Sismos, inundaciones</div>
-                    </div>
+                <div class="icon-stats-flip">
+                    ${cardsHtml}
                 </div>
-
-                <div class="interactive-table-wrapper" style="overflow-x:auto;margin-bottom:1rem">
-                    <table class="interactive-table">
-                        <thead>
-                            <tr>
-                                <th>Categoría</th>
-                                <th>Ejemplo de Peligro</th>
-                                <th>Posible Consecuencia</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>🦠 Biológico</strong></td>
-                                <td>Virus, bacterias</td>
-                                <td>Enfermedades respiratorias o tópicas</td>
-                            </tr>
-                            <tr>
-                                <td><strong>🔊 Físico</strong></td>
-                                <td>Ruido de maquinaria</td>
-                                <td>Hipoacusia</td>
-                            </tr>
-                            <tr>
-                                <td><strong>🧪 Químico</strong></td>
-                                <td>Inhalación de vapores tóxicos</td>
-                                <td>Intoxicación o quemaduras</td>
-                            </tr>
-                            <tr>
-                                <td><strong>🧠 Psicosocial</strong></td>
-                                <td>Carga mental / Jornada Laboral</td>
-                                <td>Estrés / Ansiedad</td>
-                            </tr>
-                            <tr>
-                                <td><strong>💪 Biomecánico</strong></td>
-                                <td>Levantamiento de cargas desproporcionadas</td>
-                                <td>Lumbalgia o hernias</td>
-                            </tr>
-                            <tr>
-                                <td><strong>⚡ Condiciones de seguridad</strong></td>
-                                <td>Cables eléctricos expuestos</td>
-                                <td>Electrocución</td>
-                            </tr>
-                            <tr>
-                                <td><strong>🌊 Fenómenos naturales</strong></td>
-                                <td>Sismos / Inundaciones / Deslizamientos</td>
-                                <td>Atrapamiento / Ahogamiento / Sepultamiento</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            `
+            `;
+            }
         },
         {
             id: 'peligros-detalle',
