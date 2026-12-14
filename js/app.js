@@ -258,11 +258,8 @@ const App = (() => {
     }
 
     function updateCertificateSection() {
-        const user = AuthManager.getCurrentUser();
         const section = document.getElementById('certificate-section');
-        if (ProgressManager.isCourseComplete(user.cedula || user.userId)) {
-            section.classList.remove('hidden');
-        } else {
+        if (section) {
             section.classList.add('hidden');
         }
     }
@@ -660,30 +657,11 @@ const App = (() => {
 
     // ============ CERTIFICATE ============
     function showCertificate() {
-        const user = AuthManager.getCurrentUser();
-        if (!user) return;
-
-        const gameUser = { ...user, nombre: GameEngine.getState().playerName };
-        const progress = ProgressManager.getUserProgress(user.cedula || user.userId);
-        const certData = CertificateGenerator.generateCertificate(gameUser, progress);
-
-        document.getElementById('cert-name').textContent = certData.name;
-        document.getElementById('cert-id').textContent = certData.cedula;
-        document.getElementById('cert-date').textContent = certData.date;
-        document.getElementById('cert-code').textContent = certData.code;
-
-        showView('certificate');
-        launchConfetti();
+        return;
     }
 
     function downloadCertificate() {
-        const user = AuthManager.getCurrentUser();
-        if (!user) return;
-
-        const gameUser = { ...user, nombre: GameEngine.getState().playerName };
-        const progress = ProgressManager.getUserProgress(user.cedula || user.userId);
-        const certData = CertificateGenerator.generateCertificate(gameUser, progress);
-        CertificateGenerator.downloadPDF(certData);
+        return;
     }
 
     // ============ MODAL ============
