@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=2">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/modules.css?v=3">
     <link rel="stylesheet" href="css/game.css?v=2">
@@ -22,6 +22,11 @@
                     <path d="M40 5 L70 20 L70 45 C70 62 55 75 40 78 C25 75 10 62 10 45 L10 20 Z" fill="none" stroke="var(--primary)" stroke-width="3"/>
                     <path d="M30 42 L37 49 L52 34" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
+            </div>
+            <div class="brand-logos-pill brand-logos-pill--loading">
+                <img src="assets/img/logo-cun.png" alt="Logo CUN" class="brand-logo-img">
+                <span class="brand-logo-divider" aria-hidden="true"></span>
+                <img src="assets/img/logo-efi-color.png" alt="Logo EFI" class="brand-logo-img brand-logo-efi">
             </div>
             <h2>🎮 MISIÓN SST: AVENTURA CUN</h2>
             <p>Iniciando mundo y cargando sesión del jugador...</p>
@@ -45,6 +50,11 @@
             </div>
             <div class="landing-container">
                 <div class="landing-hero">
+                    <div class="brand-logos-pill brand-logos-pill--hero">
+                        <img src="assets/img/logo-cun.png" alt="Logo CUN" class="brand-logo-img">
+                        <span class="brand-logo-divider" aria-hidden="true"></span>
+                        <img src="assets/img/logo-efi-color.png" alt="Logo EFI" class="brand-logo-img brand-logo-efi">
+                    </div>
                     <div class="shield-badge">
                         <svg viewBox="0 0 80 80" class="shield-icon-lg">
                             <path d="M40 5 L70 20 L70 45 C70 62 55 75 40 78 C25 75 10 62 10 45 L10 20 Z" fill="var(--primary)" stroke="var(--accent)" stroke-width="2"/>
@@ -124,6 +134,11 @@
         <section id="view-dashboard" class="view active">
             <header class="dashboard-header">
                 <div class="header-left">
+                    <div class="brand-logos-pill" title="CUN · EFI">
+                        <img src="assets/img/logo-cun.png" alt="Logo CUN" class="brand-logo-img">
+                        <span class="brand-logo-divider" aria-hidden="true"></span>
+                        <img src="assets/img/logo-efi-color.png" alt="Logo EFI" class="brand-logo-img brand-logo-efi">
+                    </div>
                     <div class="shield-badge-sm">
                         <svg viewBox="0 0 80 80" width="36" height="36">
                             <path d="M40 5 L70 20 L70 45 C70 62 55 75 40 78 C25 75 10 62 10 45 L10 20 Z" fill="var(--primary)" stroke="var(--accent)" stroke-width="2"/>
@@ -319,6 +334,16 @@
                     <button class="btn btn-primary" id="btn-certificate">Descargar Certificado</button>
                 </div>
             </div>
+
+            <!-- Institutional Footer -->
+            <footer class="dashboard-footer">
+                <div class="brand-logos-pill brand-logos-pill--footer">
+                    <img src="assets/img/logo-cun.png" alt="Logo CUN" class="brand-logo-img">
+                    <span class="brand-logo-divider" aria-hidden="true"></span>
+                    <img src="assets/img/logo-efi-color.png" alt="Logo EFI" class="brand-logo-img brand-logo-efi">
+                </div>
+                <p class="dashboard-footer-text">Corporación Unificada Nacional de Educación Superior — CUN · EFI · Seguridad y Salud en el Trabajo</p>
+            </footer>
         </section>
 
         <!-- ============ MODULE VIEW ============ -->
@@ -453,11 +478,13 @@
                 <div class="certificate-preview" id="certificate-preview">
                     <div class="cert-border">
                         <div class="cert-inner">
-                            <div class="cert-logo">
-                                <svg viewBox="0 0 80 80" width="60" height="60">
+                            <div class="cert-logo cert-logo-group">
+                                <img src="assets/img/logo-cun.png" alt="Logo CUN" class="cert-brand-img">
+                                <svg viewBox="0 0 80 80" width="54" height="54">
                                     <path d="M40 5 L70 20 L70 45 C70 62 55 75 40 78 C25 75 10 62 10 45 L10 20 Z" fill="var(--primary)"/>
                                     <text x="40" y="48" text-anchor="middle" fill="white" font-size="18" font-weight="bold" font-family="Poppins">SST</text>
                                 </svg>
+                                <img src="assets/img/logo-efi-color.png" alt="Logo EFI" class="cert-brand-img cert-brand-efi">
                             </div>
                             <p class="cert-label">CERTIFICADO</p>
                             <h2 class="cert-title">Reinducción en Seguridad y Salud en el Trabajo</h2>
